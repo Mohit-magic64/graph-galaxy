@@ -11,6 +11,8 @@ export type PeopleMeta = {
   fields: Record<string, { offset: number; bytes: number }>
   scale: number
   d_feat?: number
+  users_with_records?: number
+  sampled?: boolean
 }
 
 export type EgoNet = {
@@ -56,6 +58,7 @@ export async function loadEgoNets(m: Manifest, point: number, base = 'data/peopl
   const pm = meta(m)
   indexPromise ??= fetch(base + 'index.bin').then(async (r) => new Uint32Array(await r.arrayBuffer()))
   const index = await indexPromise
+  if (index[point] === index[point + 1]) return [] // not in this build's sample
   const k = Math.floor(point / pm.shard_users)
   if (!shardCache.has(k)) shardCache.set(k, fetch(`${base}shard_${k}.bin`).then((r) => r.arrayBuffer()))
   const buf = await shardCache.get(k)!

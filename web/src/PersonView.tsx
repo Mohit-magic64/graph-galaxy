@@ -98,6 +98,24 @@ export default function PersonView({
   }, [whatIf, net, edited])
 
   if (error) return <aside className="person">Could not load this person: {error}</aside>
+  if (nets && nets.length === 0) {
+    const pm = (manifest as { people?: { users_with_records?: number } }).people
+    return (
+      <aside className="person" aria-label="Person view">
+        <header>
+          <h2>Person view</h2>
+          <button className="close" onClick={onClose} aria-label="Close person view">
+            ×
+          </button>
+        </header>
+        <p className="hint">
+          This build includes the neighbourhoods of a sample
+          {pm?.users_with_records ? ` of ${pm.users_with_records.toLocaleString('en')} people` : ''} to keep the
+          download small, and this person is not in it. Their friends are still linked on the map; try another star.
+        </p>
+      </aside>
+    )
+  }
   if (!nets || !net || !pos)
     return (
       <aside className="person" aria-busy>

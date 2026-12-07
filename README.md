@@ -14,12 +14,12 @@ The model and the measurement approach come from [social-influence-gnn](https://
 
 | Phase | What | State |
 |---|---|---|
-| 1 | Weibo loader, GAT and baselines on real data | in progress |
-| 2 | Embeddings, UMAP layout, communities, exported files | planned |
-| 3 | Galaxy view (WebGL) | planned |
-| 4 | Person view with attention | planned |
-| 5 | What-if (ONNX in the browser) and cascade playback | planned |
-| 6 | Honesty panel, tour, deploy | planned |
+| 1 | Weibo loader, GAT and baselines on real data | 100k-instance run done; full run in progress |
+| 2 | Embeddings, UMAP layout, communities, exported files | done (DeepWalk layout on real data; GNN layout waits on the full run) |
+| 3 | Galaxy view (WebGL) | done |
+| 4 | Person view with attention | done |
+| 5 | What-if (ONNX in the browser) | done; cascade playback dropped, the data has no timestamps |
+| 6 | Results panel, tour, deploy prep | done; not deployed |
 
 ## Data
 
@@ -44,6 +44,28 @@ python scripts/phase1.py --seeds 0 1 2             # full run
 `prepare` moves the ego to row 0, strips self-loops, zeroes the ego's own action (it is the label), and writes uint8 arrays. Training then memory-maps them, and the 7.8 GB float32 adjacency becomes about 1.9 GB.
 
 Each run writes `results/phase1_<tag>.md` and `.json`.
+
+## Building the app
+
+After Phase 1 has saved a GAT checkpoint, run these in order. Each writes into `web/public/data/`, which is never committed.
+
+```bash
+python scripts/phase2.py --ckpt weights/gat_seed0.pt         # layouts, communities, predictions
+python scripts/export_web.py                                 # galaxy, links, results panel data
+python scripts/export_people.py --ckpt weights/gat_seed0.pt  # person shards (add --sample N, see below)
+python scripts/export_model_web.py --ckpt weights/gat_seed0.pt  # model.onnx for what-if
+
+cd web && npm install && npm run dev     # http://localhost:5173
+```
+
+Open the app with `?parity` to check that the browser model matches Python. The console reports the worst difference and PASS or FAIL.
+
+## Deploying
+
+`npm run build` writes a static site to `web/dist/`, with relative paths, so it works from any folder or subpath. No server code is needed.
+
+- **Size.** The galaxy files are a few MB. Person shards for all 199k users come to about 1.2 GB. `export_people.py --sample 20000` keeps about a tenth of that. People outside the sample still appear on the map, and their person view explains that they are not included.
+- **Data terms.** Every exported file is derived from the DeepInf release, which is for research use. Check its terms before putting per-user data on a public site.
 
 ## References
 

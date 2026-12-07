@@ -65,6 +65,10 @@ def main():
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--batch", type=int, default=2048)
     ap.add_argument("--threads", type=int, default=os.cpu_count())
+    ap.add_argument("--sample", type=int, default=0,
+                    help="export only this many randomly chosen users (0 = all); keeps a "
+                         "static deploy small, since all 199k users take about 1.2 GB")
+    ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     torch.set_num_threads(args.threads)
     t0 = time.time()
@@ -97,9 +101,16 @@ def main():
     comm_rank = np.minimum(rank[comm], 65535).astype(np.uint16)
     # Ranked exactly as Phase 2 ranks them, so colours match the galaxy.
 
-    order = np.argsort(inv, kind="stable")              # records grouped by user
+    # Users left out of a sample get an empty record range; the app says so when clicked.
+    kept = np.arange(len(inv))
+    if args.sample and args.sample < n_pts:
+        chosen = np.zeros(n_pts, bool)
+        chosen[np.random.default_rng(args.seed).choice(n_pts, args.sample, replace=False)] = True
+        kept = np.flatnonzero(chosen[inv])
+    order = kept[np.argsort(inv[kept], kind="stable")]  # records grouped by user
     index = np.zeros(n_pts + 1, np.uint32)
-    index[1:] = np.cumsum(np.bincount(inv, minlength=n_pts))
+    index[1:] = np.cumsum(np.bincount(inv[kept], minlength=n_pts))
+    n_people = int((np.diff(index) > 0).sum())
 
     pdir = os.path.join(OUT, "people")
     os.makedirs(pdir, exist_ok=True)
@@ -145,11 +156,12 @@ def main():
         "ego_size": S, "record_bytes": REC.itemsize,
         "fields": {n: {"offset": REC.fields[n][1], "bytes": REC.fields[n][0].itemsize}
                    for n in REC.names if n != "pad"},
-        "scale": 65535, "d_feat": int(D), "checkpoint_test_metrics": ck.get("test_metrics"),
+        "scale": 65535, "d_feat": int(D),
+        "users_with_records": n_people, "sampled": bool(args.sample and args.sample < n_pts), "checkpoint_test_metrics": ck.get("test_metrics"),
     }
     with open(mpath, "w") as f:
         json.dump(manifest, f, indent=1)
-    print(f"{int(index[-1]):,} records, {n_shards} shards, {REC.itemsize} bytes each, "
+    print(f"{n_people:,} people, {int(index[-1]):,} records, {n_shards} shards, {REC.itemsize} bytes each, "
           f"{time.time() - t0:.0f}s")
 
 
