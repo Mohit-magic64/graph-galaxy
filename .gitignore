@@ -1,0 +1,9 @@
+# data is research-only and never committed
+data/
+.venv/
+__pycache__/
+*.pyc
+results/partial/
+*.pt
+*.onnx
+logs/
