@@ -14,7 +14,7 @@ The model and the measurement approach come from [social-influence-gnn](https://
 
 | Phase | What | State |
 |---|---|---|
-| 1 | Weibo loader, GAT and baselines on real data | done (one seed) |
+| 1 | Weibo loader, GAT and baselines on real data | done (3 seeds) |
 | 2 | Embeddings, UMAP layout, communities, exported files | done |
 | 3 | Galaxy view (WebGL) | done |
 | 4 | Person view with attention | done |
@@ -47,18 +47,31 @@ Each run writes `results/phase1_<tag>.md` and `.json`.
 
 ## Results
 
-Full Weibo, seed 0, test set (97,396 instances). Random ranking scores 0.5 AUC-ROC and 0.25 AUC-PR.
+Full Weibo, test set of 97,396 instances. The numbers are the mean ± sd over 3 seeds, each with its own 75/12.5/12.5 split. Random ranking scores 0.5 AUC-ROC and 0.25 AUC-PR.
 
 | Model | AUC-ROC | AUC-PR | F1 |
 |---|---|---|---|
-| Active-friend share (no training) | 0.416 | 0.202 | 0.398 |
-| Logistic regression, handcrafted | 0.719 | 0.424 | 0.494 |
-| Logistic regression + profile features | 0.769 | 0.506 | 0.535 |
-| GCN + handcrafted | 0.796 | 0.544 | 0.558 |
-| GAT + handcrafted | 0.811 | 0.570 | 0.571 |
-| GAT + handcrafted + DeepWalk | **0.829** | **0.601** | **0.591** |
+| Active-friend share (no training) | 0.419 ± 0.003 | 0.204 ± 0.002 | 0.399 ± 0.001 |
+| Logistic regression, handcrafted | 0.716 ± 0.003 | 0.422 ± 0.005 | 0.493 ± 0.002 |
+| Logistic regression + profile features | 0.767 ± 0.002 | 0.505 ± 0.003 | 0.534 ± 0.001 |
+| GCN + handcrafted | 0.797 ± 0.001 | 0.545 ± 0.002 | 0.559 ± 0.002 |
+| GAT + handcrafted | 0.809 ± 0.002 | 0.568 ± 0.003 | 0.570 ± 0.002 |
+| GAT + handcrafted + DeepWalk | **0.828 ± 0.001** | **0.599 ± 0.002** | **0.590 ± 0.001** |
 
-The graph models beat the best non-graph baseline by 0.04 to 0.06 AUC. Attention beats plain neighbour averaging, and DeepWalk structure adds more. On its own, the most predictive signal is how tightly a person's retweeting friends know each other (AUC 0.69). The raw count and share of retweeting friends rank *below* chance in this sample. That is likely shaped by how DeepInf chose its instances, so read it as a property of the dataset, not of Weibo. The app uses the plain GAT, the model the attention view explains. Full tables are in `results/phase1_full.md`. These are single-seed numbers, so there are no error bars yet.
+Within each seed, every model is tested on the same split. The AUC-ROC gaps were the same sign in all three seeds:
+
+| Comparison | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| GAT vs best logistic regression | +0.042 | +0.044 | +0.041 |
+| GCN vs best logistic regression | +0.028 | +0.032 | +0.031 |
+| GAT vs GCN | +0.015 | +0.012 | +0.011 |
+| GAT + DeepWalk vs GAT | +0.018 | +0.018 | +0.019 |
+
+The graph models beat the best non-graph baseline. Attention beats plain neighbour averaging, and DeepWalk structure adds more. Three seeds is enough to show each gap is consistent, not enough for a formal significance test.
+
+On its own, the most predictive signal is how tightly a person's retweeting friends know each other (AUC 0.69). The raw count and share of retweeting friends rank *below* chance in this sample. That is likely shaped by how DeepInf chose its instances, so read it as a property of the dataset, not of Weibo.
+
+The app uses the plain GAT from seed 0, the model the attention view explains. Full tables are in `results/phase1_full.md`.
 
 ## Building the app
 
