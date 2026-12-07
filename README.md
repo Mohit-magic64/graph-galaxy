@@ -14,8 +14,8 @@ The model and the measurement approach come from [social-influence-gnn](https://
 
 | Phase | What | State |
 |---|---|---|
-| 1 | Weibo loader, GAT and baselines on real data | 100k-instance run done; full run in progress |
-| 2 | Embeddings, UMAP layout, communities, exported files | done (DeepWalk layout on real data; GNN layout waits on the full run) |
+| 1 | Weibo loader, GAT and baselines on real data | done (one seed) |
+| 2 | Embeddings, UMAP layout, communities, exported files | done |
 | 3 | Galaxy view (WebGL) | done |
 | 4 | Person view with attention | done |
 | 5 | What-if (ONNX in the browser) | done; cascade playback dropped, the data has no timestamps |
@@ -44,6 +44,21 @@ python scripts/phase1.py --seeds 0 1 2             # full run
 `prepare` moves the ego to row 0, strips self-loops, zeroes the ego's own action (it is the label), and writes uint8 arrays. Training then memory-maps them, and the 7.8 GB float32 adjacency becomes about 1.9 GB.
 
 Each run writes `results/phase1_<tag>.md` and `.json`.
+
+## Results
+
+Full Weibo, seed 0, test set (97,396 instances). Random ranking scores 0.5 AUC-ROC and 0.25 AUC-PR.
+
+| Model | AUC-ROC | AUC-PR | F1 |
+|---|---|---|---|
+| Active-friend share (no training) | 0.416 | 0.202 | 0.398 |
+| Logistic regression, handcrafted | 0.719 | 0.424 | 0.494 |
+| Logistic regression + profile features | 0.769 | 0.506 | 0.535 |
+| GCN + handcrafted | 0.796 | 0.544 | 0.558 |
+| GAT + handcrafted | 0.811 | 0.570 | 0.571 |
+| GAT + handcrafted + DeepWalk | **0.829** | **0.601** | **0.591** |
+
+The graph models beat the best non-graph baseline by 0.04 to 0.06 AUC. Attention beats plain neighbour averaging, and DeepWalk structure adds more. On its own, the most predictive signal is how tightly a person's retweeting friends know each other (AUC 0.69). The raw count and share of retweeting friends rank *below* chance in this sample. That is likely shaped by how DeepInf chose its instances, so read it as a property of the dataset, not of Weibo. The app uses the plain GAT, the model the attention view explains. Full tables are in `results/phase1_full.md`. These are single-seed numbers, so there are no error bars yet.
 
 ## Building the app
 

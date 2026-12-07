@@ -98,6 +98,7 @@ export default function ResultsPanel({
 
   const models = evaluation?.models ?? []
   const gat = models.find((m) => m.id === 'gat')
+  const gatDw = models.find((m) => m.id === 'gat_dw')
   const lr = models
     .filter((m) => m.id.startsWith('logreg'))
     .sort((a, b) => b.auc_roc - a.auc_roc)[0]
@@ -133,6 +134,7 @@ export default function ResultsPanel({
                 Shown a random retweeter and a random non-retweeter it has never seen, the GAT ranks the retweeter higher{' '}
                 <b>{pct(gat.auc_roc)}</b> of the time. Logistic regression on the same features manages{' '}
                 <b>{pct(lr.auc_roc)}</b>, and a coin flip 50%.
+                {gatDw && gatDw.auc_roc > gat.auc_roc && <> Adding each person’s position in the wider network (DeepWalk) lifts it to <b>{pct(gatDw.auc_roc)}</b>.</>}
                 {gat.auc_roc - lr.auc_roc < 0.01 && ' The graph adds little here.'}
               </p>
             )}
