@@ -115,6 +115,8 @@ class GATLayer(nn.Module):
         # unnormalised and every row summing to something different.
         alpha = torch.nan_to_num(alpha, nan=0.0)
         # A fully padded row is all -inf, and softmax of all -inf is nan.
+        self.last_alpha = alpha.mean(1).detach() if getattr(self, "keep_attn", False) else None
+        # Head-averaged [B, s, s] attention, kept only when asked (the person view uses it).
         alpha = F.dropout(alpha, self.dropout, self.training)
         # Dropout on the attention weights themselves, so the model cannot lean on one
         # neighbour every time.
@@ -197,7 +199,8 @@ class InfluenceModel(nn.Module):
         # correction", so the baseline becomes the floor instead of something the
         # optimiser has to rediscover.
 
-    def forward(self, x_node, adj, mask, hand, struct=None, return_emb=False):
+    def forward(self, x_node, adj, mask, hand, struct=None, return_emb=False,
+                return_attn=False):
         if self.use_struct_emb and struct is not None:
             x_node = torch.cat([x_node, struct], dim=-1)
 
@@ -209,9 +212,13 @@ class InfluenceModel(nn.Module):
         adj_norm = normalise_adj(adj, mask) if self.encoder_type == "gcn" else None
         # GCN needs the normalised adjacency, GAT works off the raw one because it
         # computes its own weights. Building it once outside the loop.
+        attn = []
         for i, layer in enumerate(self.layers):
+            layer.keep_attn = return_attn
             h_in = h
             h = layer(h, adj_norm, mask) if self.encoder_type == "gcn" else layer(h, adj, mask)
+            if return_attn and self.encoder_type == "gat":
+                attn.append(layer.last_alpha)
             h = F.elu(h)
             if h.shape == h_in.shape and i > 0:
                 h = h + h_in
@@ -227,6 +234,8 @@ class InfluenceModel(nn.Module):
         logit = self.head(z).squeeze(-1)
         if self.wide is not None:
             logit = logit + self.wide(hand).squeeze(-1)
+        if return_attn:
+            return logit, h_ego, attn
         if return_emb:
             return logit, h_ego
             # h_ego is the GNN's view of this person in context; the galaxy layout uses it.

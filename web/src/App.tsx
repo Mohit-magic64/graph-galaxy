@@ -7,6 +7,8 @@ import { loadGalaxy, neighbours, WORLD } from './data'
 import type { Galaxy } from './data'
 import { COLOR_MODES, communityColor, computeColors, rampCss } from './colors'
 import type { ColorMode } from './colors'
+import PersonView from './PersonView'
+import { hasPeople } from './people'
 import './App.css'
 
 const fmt = new Intl.NumberFormat('en')
@@ -320,6 +322,15 @@ export default function App() {
           {g.pred && <span>GNN prediction {pct(g.pred[hover.i])}</span>}
           <small>Click to show friends</small>
         </div>
+      )}
+
+      {selected !== null && hasPeople(g.manifest) && (
+        <PersonView
+          manifest={g.manifest}
+          point={selected}
+          onSelectPoint={(p) => setSelected(p)}
+          onClose={() => setSelected(null)}
+        />
       )}
 
       <div className="hud" aria-hidden>

@@ -143,13 +143,19 @@ def per_user_mean(inv: np.ndarray, n_users: int, x: np.ndarray, chunk: int = 100
 def layout(feat: np.ndarray, out: str, name: str, seed: int = 0) -> np.ndarray:
     path = os.path.join(out, f"xy_{name}.npy")
     if os.path.exists(path):
-        return np.load(path)
+        xy = np.load(path)
+        if xy.shape == (feat.shape[0], 2):
+            return xy
+        # A stale or broken cache (wrong shape) is recomputed rather than trusted.
     import umap
     _log(f"UMAP on {feat.shape[0]:,} x {feat.shape[1]} ({name})")
-    xy = umap.UMAP(n_neighbors=15, min_dist=0.05, metric="cosine", random_state=seed,
-                   low_memory=True, n_jobs=1, compatibility_layout=True)
     # Seeded, so single-threaded by design; pinned to the current layout pipeline so the
-    # picture does not silently change with a umap upgrade..fit_transform(feat).astype(np.float32)
+    # picture does not silently change with a umap upgrade.
+    reducer = umap.UMAP(n_neighbors=15, min_dist=0.05, metric="cosine", random_state=seed,
+                        low_memory=True, n_jobs=1, compatibility_layout=True)
+    xy = np.asarray(reducer.fit_transform(feat), dtype=np.float32)
+    if xy.shape != (feat.shape[0], 2):
+        raise RuntimeError(f"UMAP returned shape {xy.shape}, expected ({feat.shape[0]}, 2)")
     np.save(path, xy)
     return xy
 
