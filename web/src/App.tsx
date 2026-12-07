@@ -8,6 +8,9 @@ import type { Galaxy } from './data'
 import { COLOR_MODES, communityColor, computeColors, rampCss } from './colors'
 import type { ColorMode } from './colors'
 import PersonView from './PersonView'
+import ResultsPanel from './ResultsPanel'
+import type { Evaluation, FeatureInsight } from './ResultsPanel'
+import Tour, { TOUR_KEY, tourSteps } from './Tour'
 import { hasPeople } from './people'
 import './App.css'
 
@@ -41,12 +44,15 @@ export default function App() {
   const [hover, setHover] = useState<{ i: number; x: number; y: number } | null>(null)
   const [selected, setSelected] = useState<number | null>(null)
   const [zoom, setZoom] = useState(fitZoom())
+  const [showResults, setShowResults] = useState(false)
+  const [showTour, setShowTour] = useState(false)
 
   useEffect(() => {
     loadGalaxy()
       .then((d) => {
         setG(d)
         if (d.layouts.gnn) setLayout('gnn')
+        if (!localStorage.getItem(TOUR_KEY)) setShowTour(true)
       })
       .catch((e) => setError(String(e)))
   }, [])
@@ -175,6 +181,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <div className="map-anchor" data-tour="map" aria-hidden />
       <DeckGL
         views={new OrthographicView({ id: 'map' })}
         initialViewState={{
@@ -192,16 +199,24 @@ export default function App() {
 
       <aside className="panel" aria-label="Galaxy controls">
         <header>
-          <h1>graph-galaxy</h1>
+          <div className="title-row">
+            <h1>graph-galaxy</h1>
+            <button className="link" onClick={() => setShowTour(true)}>
+              Tour
+            </button>
+          </div>
           <p className="sub">
             {fmt.format(s.ego_users)} Weibo users, placed by{' '}
             {layout === 'gnn' ? 'what the GNN learned about them' : 'where they sit in the network'}.
           </p>
+          <button className="results-btn" data-tour="results" onClick={() => setShowResults(true)}>
+            How good is this?
+          </button>
         </header>
 
         <section>
           <h2>Layout</h2>
-          <div className="seg" role="radiogroup" aria-label="Layout">
+          <div className="seg" role="radiogroup" aria-label="Layout" data-tour="layout">
             <button
               role="radio"
               aria-checked={layout === 'deepwalk'}
@@ -225,7 +240,7 @@ export default function App() {
 
         <section>
           <h2>Colour by</h2>
-          <div className="chips">
+          <div className="chips" data-tour="color">
             {modes.map((m) => (
               <button
                 key={m.id}
@@ -253,7 +268,7 @@ export default function App() {
 
         <section>
           <h2>Largest communities</h2>
-          <ul className="legend">
+          <ul className="legend" data-tour="legend">
             {top.map((c) => (
               <li key={c.community}>
                 <button
@@ -330,6 +345,24 @@ export default function App() {
           point={selected}
           onSelectPoint={(p) => setSelected(p)}
           onClose={() => setSelected(null)}
+        />
+      )}
+
+      {showResults && (
+        <ResultsPanel
+          evaluation={(g.manifest as { evaluation?: Evaluation | null }).evaluation ?? null}
+          features={(g.manifest as { features?: FeatureInsight[] | null }).features ?? null}
+          onClose={() => setShowResults(false)}
+        />
+      )}
+
+      {showTour && (
+        <Tour
+          steps={tourSteps(fmt.format(g.n), !!g.layouts.gnn, hasPeople(g.manifest))}
+          onClose={() => {
+            localStorage.setItem(TOUR_KEY, '1')
+            setShowTour(false)
+          }}
         />
       )}
 

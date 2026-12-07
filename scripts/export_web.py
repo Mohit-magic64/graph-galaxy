@@ -44,6 +44,55 @@ def write_columns(cols: dict, path: str) -> list:
     return meta
 
 
+RESULTS = os.environ.get("GG_RESULTS", os.path.join(ROOT, "results"))
+PREP = os.path.join(DATA, "weibo")
+MODEL_LABELS = {
+    "heuristic": "Active-friend share (no training)",
+    "logreg": "Logistic regression",
+    "logreg_vf": "Logistic regression + profile",
+    "gcn": "GCN",
+    "gat": "GAT",
+    "gat_dw": "GAT + DeepWalk",
+}
+
+
+def evaluation():
+    """Phase 1 test metrics, preferring the full-data run, for the in-app results panel."""
+    import glob
+    files = sorted(glob.glob(os.path.join(RESULTS, "phase1_*.json")),
+                   key=lambda p: ("_full" not in p, -os.path.getmtime(p)))
+    if not files:
+        return None
+    with open(files[0]) as f:
+        r = json.load(f)
+    rows = [{"id": k, "label": MODEL_LABELS.get(k, k), "auc_roc": a["auc_roc"],
+             "auc_roc_std": a.get("auc_roc_std", 0.0), "auc_pr": a["auc_pr"], "f1": a["f1"]}
+            for k, a in r["aggregate"].items()]
+    return {"source": os.path.basename(files[0]), "seeds": r["args"]["seeds"],
+            "limit": r["args"]["limit"], "positive_rate": r["meta"]["positive_rate"],
+            "instances": r["meta"]["n_instances"], "models": rows}
+
+
+def feature_insights():
+    """How well each handcrafted feature ranks retweeters on its own (AUC, all instances)."""
+    hp, yp = os.path.join(PREP, "hand.npy"), os.path.join(PREP, "y.npy")
+    mp = os.path.join(PREP, "meta.json")
+    if not (os.path.exists(hp) and os.path.exists(yp)):
+        return None
+    from sklearn.metrics import roc_auc_score
+    h = np.load(hp, mmap_mode="r")
+    y = np.load(yp)
+    with open(mp) as f:
+        names = json.load(f)["hand_features"]
+    out = []
+    for k, name in enumerate(names):
+        x = np.asarray(h[:, k], dtype=np.float64)
+        out.append({"feature": name, "auc": float(roc_auc_score(y, x)),
+                    "mean_retweeted": float(x[y == 1].mean()),
+                    "mean_not": float(x[y == 0].mean())})
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     t = pq.read_table(os.path.join(SRC, "points.parquet"))
@@ -82,8 +131,16 @@ def main():
     with open(os.path.join(SRC, "communities.json")) as f:
         stats = json.load(f)
     manifest = {"points": n, "columns": columns, "edges": edge_cols,
-                "max_neighbors": MAX_NEIGHBORS, "stats": stats}
-    with open(os.path.join(OUT, "manifest.json"), "w") as f:
+                "max_neighbors": MAX_NEIGHBORS, "stats": stats,
+                "evaluation": evaluation(), "features": feature_insights()}
+    mpath = os.path.join(OUT, "manifest.json")
+    if os.path.exists(mpath):
+        with open(mpath) as f:
+            old = json.load(f)
+        if "people" in old and old.get("points") == n:
+            manifest["people"] = old["people"]
+            # Keep the person-shard block written by export_people.py for the same points.
+    with open(mpath, "w") as f:
         json.dump(manifest, f, indent=1)
     size = lambda p: os.path.getsize(os.path.join(OUT, p)) / 1e6
     print(f"{n:,} points, {len(indices):,} stored neighbour links "
