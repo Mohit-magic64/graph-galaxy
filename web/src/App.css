@@ -1,0 +1,156 @@
+.app {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 60% 40%, #0d1022 0%, #05060a 70%);
+  overflow: hidden;
+}
+
+.center {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+.loading { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.45; } }
+
+.panel {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  bottom: 16px;
+  width: 300px;
+  overflow-y: auto;
+  padding: 18px 18px 14px;
+  border-radius: 14px;
+  background: rgba(14, 16, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scrollbar-width: thin;
+}
+
+h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.sub { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+h2 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+.hint { margin: 8px 0 0; color: var(--faint); font-size: 12px; line-height: 1.4; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.seg button {
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 6px;
+  font-size: 12.5px;
+  background: transparent;
+  color: var(--muted);
+}
+.seg button.on { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+.seg button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.chip.on { border-color: var(--accent); color: var(--text); background: rgba(120, 160, 255, 0.14); }
+
+.rampbar { margin-top: 10px; }
+.rampbar span { display: block; height: 8px; border-radius: 4px; }
+.rampbar .ends { display: flex; justify-content: space-between; color: var(--faint); margin-top: 3px; }
+
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.legend button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 12px 1fr auto 44px;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: transparent;
+  border-radius: 7px;
+  padding: 5px 7px;
+  font-size: 12.5px;
+  text-align: left;
+}
+.legend button:hover { background: rgba(255, 255, 255, 0.05); }
+.legend button.on { background: rgba(255, 255, 255, 0.1); }
+.legend i { width: 10px; height: 10px; border-radius: 50%; }
+.legend .name { color: var(--text); }
+.legend .num { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+
+.card { border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 14px; }
+.card dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+.card dt { color: var(--muted); }
+.card dd { margin: 0; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+
+footer { margin-top: auto; font-size: 11px; line-height: 1.45; color: var(--faint); }
+
+.tip {
+  position: absolute;
+  pointer-events: none;
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(10, 12, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12.5px;
+  color: var(--muted);
+  max-width: 260px;
+}
+.tip b { color: var(--text); font-weight: 600; }
+.tip small { color: var(--faint); }
+
+.hud {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  font-size: 11.5px;
+  color: var(--faint);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 720px) {
+  .panel { top: auto; height: 46vh; left: 8px; right: 8px; bottom: 8px; width: auto; }
+  .hud { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading { animation: none; }
+}

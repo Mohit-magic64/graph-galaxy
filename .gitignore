@@ -7,3 +7,4 @@ results/partial/
 *.pt
 *.onnx
 logs/
+web/public/data/
