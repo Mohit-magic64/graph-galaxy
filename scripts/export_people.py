@@ -17,6 +17,7 @@ One record = one instance (an ego network observed during one retweet cascade):
     att    last-layer attention from the ego to each node, x65535
     roll   attention rollout from the ego through both layers, x65535
     prob   predicted probability, label = what actually happened
+    vf     each node's standardised vertex features, float16 (for what-if inference)
 """
 
 from __future__ import annotations
@@ -44,10 +45,19 @@ OUT = os.environ.get("GG_WEB_DATA", os.path.join(ROOT, "web", "public", "data"))
 SHARD = 2000
 
 S = 50
-REC = np.dtype([
-    ("adj", "u1", 316), ("act", "u1", 8), ("comm", "<u2", S), ("pidx", "<i4", S),
-    ("att", "<u2", S), ("roll", "<u2", S), ("prob", "<f4"), ("label", "u1"), ("pad", "u1", 3),
-])
+
+
+def record_dtype(d_feat: int) -> np.dtype:
+    return np.dtype([
+        ("adj", "u1", 316), ("act", "u1", 8), ("comm", "<u2", S), ("pidx", "<i4", S),
+        ("att", "<u2", S), ("roll", "<u2", S), ("prob", "<f4"), ("label", "u1"), ("pad", "u1", 3),
+        ("vf", "<f2", S * d_feat),
+    ])
+    # vf: each node's standardised vertex features (float16), so the browser can rebuild
+    # the model input for what-if inference.
+
+
+REC = record_dtype(7)
 
 
 def main():
@@ -68,6 +78,8 @@ def main():
 
     d = WeiboData(PREP)
     b = WeiboBatcher(d, use_deepwalk=cfg["use_struct_emb"])
+    D = b.node_table.shape[1]
+    REC = record_dtype(D)
     b.hand_scaled = ((np.asarray(d.hand) - np.asarray(ck["hand_mean"]))
                      / np.asarray(ck["hand_std"])).astype(np.float32)
 
@@ -118,6 +130,7 @@ def main():
                 out["roll"] = np.round(roll[:, 0, :].numpy().clip(0, 1) * 65535).astype(np.uint16)
                 out["prob"] = torch.sigmoid(logit).numpy()
                 out["label"] = y.numpy().astype(np.uint8)
+                out["vf"] = x[:, :, 2:].numpy().reshape(len(idx), S * D).astype(np.float16)
                 recs[j - r0 + srt] = out
                 # out[i] is instance sel[srt[i]], which belongs at batch position srt[i].
             recs.tofile(os.path.join(pdir, f"shard_{k}.bin"))
@@ -132,7 +145,7 @@ def main():
         "ego_size": S, "record_bytes": REC.itemsize,
         "fields": {n: {"offset": REC.fields[n][1], "bytes": REC.fields[n][0].itemsize}
                    for n in REC.names if n != "pad"},
-        "scale": 65535, "checkpoint_test_metrics": ck.get("test_metrics"),
+        "scale": 65535, "d_feat": int(D), "checkpoint_test_metrics": ck.get("test_metrics"),
     }
     with open(mpath, "w") as f:
         json.dump(manifest, f, indent=1)

@@ -104,7 +104,8 @@ class GATLayer(nn.Module):
         # memory. LeakyReLU(0.2) is what the paper uses.
 
         pair_mask = (mask.unsqueeze(2) * mask.unsqueeze(1)).bool()
-        eye = torch.eye(s, device=h.device, dtype=torch.bool).unsqueeze(0)
+        eye = torch.eye(s, device=h.device).bool().unsqueeze(0)
+        # Float eye then cast: ONNX Runtime has no boolean EyeLike kernel (browser export).
         allowed = ((adj.bool() | eye) & pair_mask).unsqueeze(1)   # [B,1,s,s]
         # Attend to real neighbours plus yourself. The eye term is the self-loop the
         # sampler stripped out; without it a node cannot keep its own representation.

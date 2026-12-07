@@ -10,6 +10,7 @@ export type PeopleMeta = {
   record_bytes: number
   fields: Record<string, { offset: number; bytes: number }>
   scale: number
+  d_feat?: number
 }
 
 export type EgoNet = {
@@ -22,6 +23,8 @@ export type EgoNet = {
   rollout: number[] // attention through both layers, sums to 1
   prob: number
   label: number
+  adj: Uint8Array // [50 * 50] 0/1, for what-if inference
+  features: Float32Array | null // [50 * d_feat] standardised node features, null in older exports
 }
 
 let indexPromise: Promise<Uint32Array> | null = null
@@ -33,6 +36,16 @@ export function hasPeople(m: Manifest): boolean {
 
 function meta(m: Manifest): PeopleMeta {
   return (m as Manifest & { people: PeopleMeta }).people
+}
+
+// IEEE 754 half precision -> float. Float16Array is not available in every browser yet.
+function half(h: number) {
+  const s = h & 0x8000 ? -1 : 1
+  const e = (h >> 10) & 0x1f
+  const f = h & 0x3ff
+  if (e === 0) return s * Math.pow(2, -14) * (f / 1024)
+  if (e === 31) return f ? NaN : s * Infinity
+  return s * Math.pow(2, e - 15) * (1 + f / 1024)
 }
 
 function bit(bytes: Uint8Array, i: number) {
@@ -57,7 +70,18 @@ export async function loadEgoNets(m: Manifest, point: number, base = 'data/peopl
     const adj = u8('adj')
     const act = u8('act')
     const edges: [number, number][] = []
-    for (let i = 0; i < S; i++) for (let j = i + 1; j < S; j++) if (bit(adj, i * S + j)) edges.push([i, j])
+    const full = new Uint8Array(S * S)
+    for (let i = 0; i < S; i++)
+      for (let j = 0; j < S; j++)
+        if (bit(adj, i * S + j)) {
+          full[i * S + j] = 1
+          if (i < j) edges.push([i, j])
+        }
+    let features: Float32Array | null = null
+    if (F.vf && pm.d_feat) {
+      features = new Float32Array(S * pm.d_feat)
+      for (let q = 0; q < features.length; q++) features[q] = half(dv.getUint16(F.vf.offset + 2 * q, true))
+    }
     const arr = (f: string, size: number, get: (o: number) => number) =>
       Array.from({ length: S }, (_, i) => get(F[f].offset + i * size))
     out.push({
@@ -70,6 +94,8 @@ export async function loadEgoNets(m: Manifest, point: number, base = 'data/peopl
       rollout: arr('roll', 2, (o) => dv.getUint16(o, true) / pm.scale),
       prob: dv.getFloat32(F.prob.offset, true),
       label: dv.getUint8(F.label.offset),
+      adj: full,
+      features,
     })
   }
   return out

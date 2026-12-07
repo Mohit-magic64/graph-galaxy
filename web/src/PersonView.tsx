@@ -5,6 +5,8 @@ import type { Manifest } from './data'
 import { loadEgoNets } from './people'
 import type { EgoNet } from './people'
 import { communityColor } from './colors'
+import { predict } from './whatif'
+import type { Prediction } from './whatif'
 
 const SIZE = 360
 const pct = (x: number) => `${Math.round(x * 100)}%`
@@ -50,6 +52,12 @@ export default function PersonView({
   const [error, setError] = useState<string | null>(null)
   const [which, setWhich] = useState(0)
   const [hover, setHover] = useState<number | null>(null)
+  // What-if: clicks toggle who had already retweeted, and the model reruns in the browser.
+  const [whatIf, setWhatIf] = useState(false)
+  const [edited, setEdited] = useState<boolean[] | null>(null)
+  const [base, setBase] = useState<Prediction | null>(null) // browser model on the real network
+  const [pred, setPred] = useState<Prediction | null>(null)
+  const [modelError, setModelError] = useState<string | null>(null)
 
   useEffect(() => {
     let live = true
@@ -66,6 +74,29 @@ export default function PersonView({
   const net = nets?.[which] ?? null
   const pos = useMemo(() => (net ? layoutNet(net) : null), [net])
 
+  useEffect(() => {
+    setEdited(null)
+    setPred(null)
+    setBase(null)
+  }, [net])
+
+  useEffect(() => {
+    if (!whatIf || !net?.features) return
+    let live = true
+    const act = (edited ?? net.active).map(Number)
+    predict(net.adj, act, net.features)
+      .then((p) => {
+        if (!live) return
+        setModelError(null)
+        if (!edited) setBase(p)
+        setPred(edited ? p : null)
+      })
+      .catch((e) => live && setModelError(String(e)))
+    return () => {
+      live = false
+    }
+  }, [whatIf, net, edited])
+
   if (error) return <aside className="person">Could not load this person: {error}</aside>
   if (!nets || !net || !pos)
     return (
@@ -74,17 +105,30 @@ export default function PersonView({
       </aside>
     )
 
-  const maxAtt = Math.max(1e-6, ...net.attention.slice(1))
-  const maxRoll = Math.max(1e-6, ...net.rollout.slice(1))
+  const canWhatIf = !!net.features
+  const active = edited ?? net.active
+  const attention = pred ? Array.from(pred.attention) : net.attention
+  const rollout = pred ? Array.from(pred.rollout) : net.rollout
+  const prob = pred ? pred.prob : net.prob
+  const maxAtt = Math.max(1e-6, ...attention.slice(1))
+  const maxRoll = Math.max(1e-6, ...rollout.slice(1))
+  const toggle = (i: number) =>
+    setEdited((cur) => {
+      const next = [...(cur ?? net.active)]
+      next[i] = !next[i]
+      return next.every((v, k) => v === net.active[k]) ? null : next
+    })
+  const changed = edited ? edited.filter((v, k) => v !== net.active[k]).length : 0
   const egoEdges = new Set(net.edges.filter(([s]) => s === 0).map(([, t]) => t))
-  const top = net.rollout
+  const top = rollout
     .map((r, i) => ({ r, i }))
     .slice(1)
     .sort((a, b) => b.r - a.r)
     .slice(0, 5)
-  const nActive = net.active.filter(Boolean).length
-  const nActiveFriends = [...egoEdges].filter((t) => net.active[t]).length
-  const right = (net.prob >= 0.5) === (net.label === 1)
+  const nActive = active.filter(Boolean).length
+  const nActiveFriends = [...egoEdges].filter((t) => active[t]).length
+  const right = (prob >= 0.5) === (net.label === 1)
+  const delta = pred && base ? pred.prob - base.prob : 0
 
   return (
     <aside className="person" aria-label="Person view">
@@ -108,20 +152,58 @@ export default function PersonView({
 
       <div className="verdict">
         <div>
-          <small>GNN predicted</small>
-          <b>{pct(net.prob)}</b>
+          <small>{pred ? 'What-if prediction' : 'GNN predicted'}</small>
+          <b>
+            {pct(prob)}
+            {pred && base && (
+              <span className={Math.round(delta * 100) === 0 ? 'delta' : delta > 0 ? 'delta up' : 'delta down'}>
+                {Math.round(delta * 100) === 0
+                  ? 'no change'
+                  : `${delta > 0 ? '+' : '−'}${Math.abs(Math.round(delta * 100))} pts`}
+              </span>
+            )}
+          </b>
         </div>
         <div>
           <small>Actually</small>
           <b>{net.label ? 'Retweeted' : 'Did not'}</b>
         </div>
-        <span className={right ? 'tag ok' : 'tag miss'}>{right ? 'model right' : 'model wrong'}</span>
+        {!pred && <span className={right ? 'tag ok' : 'tag miss'}>{right ? 'model right' : 'model wrong'}</span>}
       </div>
+
+      <div className="whatif-bar">
+        <button
+          className={whatIf ? 'chip on' : 'chip'}
+          aria-pressed={whatIf}
+          disabled={!canWhatIf}
+          title={canWhatIf ? undefined : 'Re-export the person shards to enable what-if'}
+          onClick={() => {
+            setWhatIf((w) => !w)
+            setEdited(null)
+            setPred(null)
+          }}
+        >
+          What if?
+        </button>
+        {whatIf && (
+          <span className="hint">
+            {changed
+              ? `${changed} change${changed > 1 ? 's' : ''} · `
+              : 'Click people to switch whether they had retweeted. '}
+            {changed > 0 && (
+              <button className="link" onClick={() => setEdited(null)}>
+                reset
+              </button>
+            )}
+          </span>
+        )}
+      </div>
+      {modelError && <p className="hint">Model could not run here: {modelError}</p>}
 
       <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={`Ego network: ${nActiveFriends} of ${egoEdges.size} direct friends already active`}>
         {net.edges.map(([s, t]) => {
           const toEgo = s === 0
-          const w = toEgo ? 0.6 + 5.5 * (net.attention[t] / maxAtt) : 0.6
+          const w = toEgo ? 0.6 + 5.5 * (attention[t] / maxAtt) : 0.6
           return (
             <line
               key={`${s}-${t}`}
@@ -137,26 +219,28 @@ export default function PersonView({
         })}
         {pos.map((p, i) => {
           const isEgo = i === 0
-          const r = isEgo ? 11 : 3 + 9 * Math.sqrt(net.rollout[i] / maxRoll)
+          const r = isEgo ? 11 : 3 + 9 * Math.sqrt(rollout[i] / maxRoll)
           const ring = net.community[i] === 65535 ? [90, 100, 130] : communityColor(net.community[i])
-          const clickable = !isEgo && net.point[i] >= 0
+          const clickable = !isEgo && (whatIf || net.point[i] >= 0)
+          const flipped = edited !== null && edited[i] !== net.active[i]
           return (
             <g
               key={i}
               transform={`translate(${p.x},${p.y})`}
               onMouseEnter={() => setHover(i)}
               onMouseLeave={() => setHover(null)}
-              onClick={clickable ? () => onSelectPoint(net.point[i]) : undefined}
+              onClick={clickable ? () => (whatIf ? toggle(i) : onSelectPoint(net.point[i])) : undefined}
               style={{ cursor: clickable ? 'pointer' : 'default' }}
             >
               <circle
                 r={r}
-                fill={isEgo ? '#ffffff' : net.active[i] ? '#ffb347' : '#3a4060'}
+                fill={isEgo ? '#ffffff' : active[i] ? '#ffb347' : '#3a4060'}
                 stroke={`rgb(${ring.join(',')})`}
                 strokeWidth={isEgo ? 0 : 1.6}
                 opacity={hover === null || hover === i ? 1 : 0.55}
               />
-              {net.active[i] && !isEgo && <circle r={r + 3} fill="none" stroke="rgba(255,179,71,0.35)" strokeWidth={2} />}
+              {active[i] && !isEgo && <circle r={r + 3} fill="none" stroke="rgba(255,179,71,0.35)" strokeWidth={2} />}
+              {flipped && <circle r={r + 6} fill="none" stroke="#ffffff" strokeWidth={1.2} strokeDasharray="2 3" />}
             </g>
           )
         })}
@@ -169,9 +253,9 @@ export default function PersonView({
 
       {hover !== null && hover !== 0 && (
         <p className="hint hover-line" aria-live="polite">
-          Node {hover}: {net.active[hover] ? 'already retweeted' : 'not active'}, {egoEdges.has(hover) ? 'direct friend' : 'friend of a friend'},
-          attention {pct(net.attention[hover])}, influence {pct(net.rollout[hover])}
-          {net.point[hover] >= 0 ? ' · click to open' : ''}
+          Node {hover}: {active[hover] ? 'already retweeted' : 'not active'}, {egoEdges.has(hover) ? 'direct friend' : 'friend of a friend'},
+          attention {pct(attention[hover])}, influence {pct(rollout[hover])}
+          {whatIf ? ' · click to toggle' : net.point[hover] >= 0 ? ' · click to open' : ''}
         </p>
       )}
 
@@ -180,7 +264,7 @@ export default function PersonView({
         <ol className="top">
           {top.map(({ r, i }) => (
             <li key={i}>
-              <span className={net.active[i] ? 'dot amber' : 'dot slate'} />
+              <span className={active[i] ? 'dot amber' : 'dot slate'} />
               <span>{egoEdges.has(i) ? 'Friend' : 'Friend of friend'}</span>
               <span className="num">{pct(r)}</span>
             </li>

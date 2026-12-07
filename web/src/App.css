@@ -203,6 +203,14 @@ footer { margin-top: auto; font-size: 11px; line-height: 1.45; color: var(--fain
 .tag.ok { background: rgba(120, 220, 140, 0.14); color: #8fe3a3; }
 .tag.miss { background: rgba(255, 110, 110, 0.14); color: #ff9a9a; }
 
+.whatif-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.whatif-bar .hint { margin: 0; }
+.whatif-bar .chip:disabled { opacity: 0.35; cursor: not-allowed; }
+.link { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; font-size: inherit; }
+.delta { margin-left: 8px; font-size: 13px; font-weight: 600; }
+.delta.up { color: #ffb347; }
+.delta.down { color: #7aa2ff; }
+
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: -1px; margin: 0 2px; }
 .dot.amber { background: #ffb347; }
 .dot.slate { background: #3a4060; border: 1px solid #5a6080; }
