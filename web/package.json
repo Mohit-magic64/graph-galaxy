@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:site": "vite --config vite.site.config.ts",
+    "build:site": "tsc -b && vite build --config vite.site.config.ts"
   },
   "dependencies": {
     "@deck.gl/core": "^9.4.2",

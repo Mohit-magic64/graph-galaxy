@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>graph-galaxy · when your friends retweet, will you?</title>
+    <meta
+      name="description"
+      content="A graph neural network trained on 779,164 Weibo retweet decisions, explained from the whole network down to one person. GAT 0.809 AUC over 3 seeds."
+    />
+    <meta name="theme-color" content="#05060a" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#results">Skip to the results</a>
+
+    <header class="nav">
+      <a class="wordmark" href="#top" aria-label="graph-galaxy, back to top">
+        <svg viewBox="0 0 20 20" aria-hidden="true" class="mark">
+          <circle cx="10" cy="10" r="2.6" />
+          <circle cx="3.5" cy="6" r="1.4" />
+          <circle cx="16" cy="4.5" r="1.2" />
+          <circle cx="15.5" cy="15" r="1.6" />
+          <circle cx="5" cy="16" r="1.1" />
+          <path d="M10 10 3.5 6M10 10 16 4.5M10 10l5.5 5M10 10l-5 6" />
+        </svg>
+        graph-galaxy
+      </a>
+      <nav aria-label="Sections">
+        <a href="#results">Results</a>
+        <a href="#limits">Limits</a>
+        <a class="gh" href="https://github.com/Mohit-magic64/graph-galaxy">
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="icon"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" /></svg>
+          GitHub
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <div class="stage">
+        <div class="story">
+          <section class="hero" data-state="community" aria-labelledby="hero-title">
+            <h1 id="hero-title">When your friends retweet, will you?</h1>
+            <p class="lede">
+              A graph neural network studied 779,164 retweet decisions on Weibo and learned who follows their friends.
+              Here is what it found, from the whole network down to one person.
+            </p>
+            <div class="actions">
+              <a class="button" href="https://github.com/Mohit-magic64/graph-galaxy">
+                <svg viewBox="0 0 16 16" aria-hidden="true" class="icon"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" /></svg>
+                View the code on GitHub
+              </a>
+              <a class="text-link" href="#results">Read the results</a>
+            </div>
+            <p class="headline-stat">
+              The graph model ranks retweeters correctly <strong data-fill="gat-pct">81%</strong> of the time, against
+              <strong data-fill="lr-pct">77%</strong> for the best model that ignores the network.
+            </p>
+          </section>
+
+          <section class="chapter" data-state="community" aria-labelledby="c1">
+            <h2 id="c1">199,744 people, one map</h2>
+            <p>
+              Each point is a Weibo user. The network placed people near those it treats alike, so the map shows how
+              the model sees them, not who lives near whom.
+            </p>
+            <p>
+              Colour shows the <span data-fill="comm-total">24</span> communities found in the friendship network
+              itself, 1.78 million users and 45 million links. The largest holds
+              <span data-fill="comm1-users">53,567</span> people.
+            </p>
+            <p class="note">
+              To keep every user private, the map is drawn from counts in small cells of the real layout. No point
+              marks a real person. Cells with under five people, and the <span data-fill="left-out">1%</span> of users
+              far from everyone else, are left out.
+            </p>
+          </section>
+
+          <section class="chapter" data-state="retweet" aria-labelledby="c2">
+            <h2 id="c2">Some corners retweet far more</h2>
+            <p>
+              Now colour is how often people actually joined a cascade when it reached them. Communities differ a lot:
+              <span data-fill="comm-rates">from 46% in the largest to 11% in another</span>.
+            </p>
+            <p>
+              That alone says little about why. People in the same corner can share tastes, not influence each other.
+            </p>
+          </section>
+
+          <section class="chapter" data-state="isolate" aria-labelledby="c2b">
+            <h2 id="c2b">The largest community, alone</h2>
+            <p>
+              Community 1 on its own: <span data-fill="iso-users">53,567</span> people, everyone else dimmed. They
+              joined <span data-fill="iso-rate">46%</span> of the cascades that reached them, the highest rate of any
+              large community.
+            </p>
+            <p>
+              They are not a separate island: the group spreads across most of the map and is thickest at one edge.
+              Communities come from the friendship links; the map comes from what the model learned, so the two only
+              partly agree.
+            </p>
+          </section>
+
+          <section class="chapter" data-state="pred" aria-labelledby="c3">
+            <h2 id="c3">What the model expects</h2>
+            <p>
+              Here colour is the model’s own prediction, averaged per cell. It never saw these test cascades, yet its
+              map lines up with where retweeting really runs hot.
+            </p>
+            <p class="note">
+              The training data is balanced to one retweet in four, so read the colours as more or less likely, not as
+              real-world odds.
+            </p>
+          </section>
+
+          <section class="chapter" data-state="hood" aria-labelledby="c4">
+            <h2 id="c4">Every prediction starts with 50 people</h2>
+            <p>
+              The model never looks at the whole map. For each decision it reads one person’s neighbourhood: up to 50
+              friends and friends of friends, how they connect, and who has already retweeted.
+            </p>
+            <p>
+              Wider lines are the friends the model paid most attention to. Larger circles carried more weight through
+              both of its layers.
+            </p>
+            <p class="note">
+              This neighbourhood is made up, to keep real users private. The model is the real one, running in your
+              browser.
+            </p>
+          </section>
+
+          <section class="chapter try" data-state="try" aria-labelledby="c5">
+            <h2 id="c5">Your turn: change who retweeted</h2>
+            <p>
+              Tap or select a friend to flip whether they retweeted, and watch the prediction move. Try spreading the
+              retweets across friends who don’t know each other, then bunching them in one tight group.
+            </p>
+            <div class="readout" aria-live="polite">
+              <p class="readout-value"><span data-fill="prob">…</span></p>
+              <p class="readout-label">
+                likely to retweet, with <span data-fill="n-active">4</span> of 14 friends retweeting
+                <span data-fill="delta"></span>
+              </p>
+            </div>
+            <button class="text-link reset" type="button" data-action="reset">Reset the neighbourhood</button>
+          </section>
+        </div>
+
+        <figure class="sky" aria-label="Map of 199,744 Weibo users placed by the graph neural network">
+          <div class="sky-inner">
+            <canvas class="galaxy" aria-hidden="true"></canvas>
+            <svg class="hood" viewBox="0 0 600 600" role="group" aria-label="A synthetic 50-person neighbourhood"></svg>
+          </div>
+          <figcaption class="sky-caption">
+            <span data-fill="caption">199,744 Weibo users, placed by a graph neural network · colour: community</span>
+            <span class="legend" aria-hidden="true"></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section id="results" class="band results" aria-labelledby="results-title">
+        <div class="band-head">
+          <h2 id="results-title">Does the network help?</h2>
+          <p>
+            Yes, by a margin that held in every run. Each model was trained and tested three times on different random
+            splits of all <span data-fill="instances">779,164</span> decisions. The score is how often it ranks a real
+            retweeter above a non-retweeter: 50% is a coin flip.
+          </p>
+        </div>
+        <div class="scoreboard" role="img" aria-label="Test AUC-ROC for six models, three seeds each"></div>
+        <p class="chart-key">
+          <span class="key-dot" aria-hidden="true"></span> one run
+          <span class="key-tick" aria-hidden="true"></span> mean of three
+        </p>
+        <details class="table-view">
+          <summary>Show the numbers as a table</summary>
+          <table class="numbers"></table>
+        </details>
+        <div class="gaps">
+          <p><strong data-fill="gap-gat-lr">+0.042</strong> attention network over the best non-graph model <span class="range" data-fill="gap-gat-lr-range"></span></p>
+          <p><strong data-fill="gap-gat-gcn">+0.012</strong> attention over plain averaging of friends <span class="range" data-fill="gap-gat-gcn-range"></span></p>
+          <p><strong data-fill="gap-dw">+0.018</strong> more when each person’s wider position is added <span class="range" data-fill="gap-dw-range"></span></p>
+        </div>
+        <p class="fine">Mean gaps in test AUC-ROC between models trained on the same split. Every gap had the same sign in all three runs.</p>
+      </section>
+
+      <section class="band findings" aria-labelledby="findings-title">
+        <div class="band-head">
+          <h2 id="findings-title">A tight circle beats a big crowd</h2>
+          <p>
+            Taken one at a time, the strongest clue is how well a person’s retweeting friends know each other. A crowd of
+            scattered retweeters predicts less, and in this data, more of them points the other way.
+          </p>
+        </div>
+        <div class="features" role="img" aria-label="How well each single feature predicts a retweet, around a 0.5 coin flip"></div>
+        <p class="fine">
+          Score of each feature on its own, all 779,164 decisions. Left of the line, more of it means less likely to
+          retweet. The reversed crowd effect probably comes from how the dataset picked its examples, so treat it as a
+          fact about this sample, not about Weibo.
+        </p>
+      </section>
+
+      <section id="limits" class="band limits" aria-labelledby="limits-title">
+        <div class="band-head">
+          <h2 id="limits-title">What this cannot tell you</h2>
+        </div>
+        <dl class="limit-list">
+          <div>
+            <dt>The odds are inflated</dt>
+            <dd>The dataset keeps one retweet in four. Real rates are far lower, so trust the rankings, not the percentages.</dd>
+          </div>
+          <div>
+            <dt>The network is stitched together</dt>
+            <dd>The map is assembled from 779,164 sampled 50-person neighbourhoods, not Weibo’s full follower graph.</dd>
+          </div>
+          <div>
+            <dt>Attention is not cause</dt>
+            <dd>Wide lines show where the model looked, not who actually changed anyone’s mind.</dd>
+          </div>
+          <div>
+            <dt>Influence or similarity</dt>
+            <dd>Friends may act alike because they are alike. Nothing here separates the two.</dd>
+          </div>
+          <div>
+            <dt>No timeline</dt>
+            <dd>The data records who had acted, not when, so a cascade cannot be replayed in order.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="band build" aria-labelledby="build-title">
+        <div class="band-head">
+          <h2 id="build-title">How it’s built</h2>
+          <p>Everything runs on a laptop CPU. No GPU, no server.</p>
+        </div>
+        <ol class="pipeline">
+          <li><strong>Data</strong> DeepInf’s Weibo release: 779,164 decisions, 1.78M users</li>
+          <li><strong>Models</strong> logistic regression, GCN, GAT and GAT + DeepWalk in PyTorch</li>
+          <li><strong>Map</strong> Leiden communities, then UMAP on the GAT’s embeddings</li>
+          <li><strong>App</strong> deck.gl for 199,744 points, the GAT in the browser via ONNX, matching PyTorch to 1e-6</li>
+        </ol>
+      </section>
+
+      <section class="close" aria-labelledby="close-title">
+        <h2 id="close-title">Read the code. Rerun the numbers.</h2>
+        <p>The pipeline, the app and every result on this page are in the repository.</p>
+        <a class="button big" href="https://github.com/Mohit-magic64/graph-galaxy">
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="icon"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" /></svg>
+          Mohit-magic64/graph-galaxy
+        </a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Made by <a href="https://github.com/Mohit-magic64">Mohit</a>. Builds on <a href="https://github.com/Mohit-magic64/social-influence-gnn">social-influence-gnn</a>.</p>
+      <p>
+        Data: DeepInf (Qiu et al., KDD 2018), built on the AMiner Weibo dataset (Zhang et al., IJCAI 2013), used for
+        research. Not affiliated with Weibo.
+      </p>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T01:48:06+00:00",
+  "title": "Design System: graph-galaxy",
+  "extensions": {
+    "colorMeta": {
+      "space": {
+        "role": "neutral",
+        "displayName": "Deep Space",
+        "canonical": "#05060a",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242528",
+          "#404247",
+          "#5f6167",
+          "#808288",
+          "#a3a5aa",
+          "#c7c9ce",
+          "#edeef2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Cool Ink",
+        "canonical": "#eceef8",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#242529",
+          "#404248",
+          "#5f6169",
+          "#80828a",
+          "#a3a5ac",
+          "#c7c9cf",
+          "#edeef3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#a3a8c3",
+        "tonalRamp": [
+          "#090a13",
+          "#222431",
+          "#3e4153",
+          "#5c6076",
+          "#7c8199",
+          "#a0a4b9",
+          "#c5c8da",
+          "#ebeefc"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#868ca8",
+        "tonalRamp": [
+          "#090a14",
+          "#212432",
+          "#3d4154",
+          "#5b6078",
+          "#7b819a",
+          "#9fa4ba",
+          "#c4c8db",
+          "#eaeefd"
+        ],
+        "note": "The app (web/src/index.css) uses #6c7190; the landing page raises it to #868ca8."
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(163, 168, 195, 0.16)",
+        "tonalRamp": [
+          "#090a13",
+          "#222431",
+          "#3e4153",
+          "#5c6076",
+          "#7c8199",
+          "#a0a4b9",
+          "#c5c8da",
+          "#ebeefc"
+        ]
+      },
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#7aa2ff",
+        "tonalRamp": [
+          "#010728",
+          "#0f2150",
+          "#253d7d",
+          "#3c5cac",
+          "#5c7fd1",
+          "#83a3eb",
+          "#adc9ff",
+          "#d8efff"
+        ]
+      },
+      "signal-blue-hover": {
+        "role": "primary",
+        "displayName": "Signal Blue, Lit",
+        "canonical": "#93b4ff",
+        "tonalRamp": [
+          "#030822",
+          "#142248",
+          "#2b3f71",
+          "#445e9d",
+          "#6480c2",
+          "#8aa4de",
+          "#b3c9f9",
+          "#ddefff"
+        ]
+      },
+      "retweet-amber": {
+        "role": "secondary",
+        "displayName": "Retweet Amber",
+        "canonical": "#ffc43d",
+        "tonalRamp": [
+          "#1a0500",
+          "#3b1d00",
+          "#603900",
+          "#885600",
+          "#ab7800",
+          "#ca9e3e",
+          "#e8c47c",
+          "#ffebb4"
+        ]
+      },
+      "above-blue": {
+        "role": "secondary",
+        "displayName": "Above Blue",
+        "canonical": "#338ced",
+        "tonalRamp": [
+          "#00072c",
+          "#002356",
+          "#004085",
+          "#0060b6",
+          "#3383dc",
+          "#67a8f5",
+          "#98cdff",
+          "#c8f2ff"
+        ]
+      },
+      "below-red": {
+        "role": "secondary",
+        "displayName": "Below Red",
+        "canonical": "#eb6263",
+        "tonalRamp": [
+          "#250000",
+          "#4d0009",
+          "#79161e",
+          "#a82e35",
+          "#d05455",
+          "#ed817e",
+          "#ffada9",
+          "#ffd9d5"
+        ]
+      },
+      "node-friend": {
+        "role": "neutral",
+        "displayName": "Friend Slate",
+        "canonical": "#4a5070",
+        "tonalRamp": [
+          "#080a16",
+          "#202436",
+          "#3c4058",
+          "#595f7e",
+          "#7a80a0",
+          "#9da3c0",
+          "#c3c8e0",
+          "#e9edff"
+        ]
+      },
+      "node-distant": {
+        "role": "neutral",
+        "displayName": "Distant Slate",
+        "canonical": "#2c3148",
+        "tonalRamp": [
+          "#090a14",
+          "#212432",
+          "#3c4154",
+          "#5a6078",
+          "#7b819a",
+          "#9ea4ba",
+          "#c4c8db",
+          "#eaeefd"
+        ]
+      },
+      "community-1": {
+        "role": "tertiary",
+        "displayName": "Community 1",
+        "canonical": "#ff6384",
+        "tonalRamp": [
+          "#260003",
+          "#500016",
+          "#7d032f",
+          "#ad1f49",
+          "#d64969",
+          "#f27a8f",
+          "#ffa7b6",
+          "#ffd5df"
+        ]
+      },
+      "community-2": {
+        "role": "tertiary",
+        "displayName": "Community 2",
+        "canonical": "#36c5f0",
+        "tonalRamp": [
+          "#000f1e",
+          "#002c42",
+          "#004c69",
+          "#006e93",
+          "#0091b7",
+          "#52b3d4",
+          "#8bd6f1",
+          "#c0f9ff"
+        ]
+      },
+      "community-3": {
+        "role": "tertiary",
+        "displayName": "Community 3",
+        "canonical": "#ffc43d",
+        "tonalRamp": [
+          "#1a0500",
+          "#3b1d00",
+          "#603900",
+          "#885600",
+          "#ab7800",
+          "#ca9e3e",
+          "#e8c47c",
+          "#ffebb4"
+        ],
+        "note": "Same value as retweet-amber; comes from COMMUNITY_PALETTE in web/src/colors.ts."
+      },
+      "community-4": {
+        "role": "tertiary",
+        "displayName": "Community 4",
+        "canonical": "#78dc8c",
+        "tonalRamp": [
+          "#001200",
+          "#003006",
+          "#00511b",
+          "#0a7531",
+          "#3c9852",
+          "#6fb97d",
+          "#9fdba8",
+          "#cefdd4"
+        ]
+      },
+      "community-5": {
+        "role": "tertiary",
+        "displayName": "Community 5",
+        "canonical": "#b482ff",
+        "tonalRamp": [
+          "#13002a",
+          "#2f0f53",
+          "#4f2880",
+          "#7243b0",
+          "#9366d6",
+          "#b38ff0",
+          "#d5b8ff",
+          "#f8e2ff"
+        ]
+      },
+      "community-6": {
+        "role": "tertiary",
+        "displayName": "Community 6",
+        "canonical": "#ff8c46",
+        "tonalRamp": [
+          "#220000",
+          "#490c00",
+          "#732500",
+          "#a13e00",
+          "#c7621b",
+          "#e48c59",
+          "#ffb58d",
+          "#ffe0c0"
+        ]
+      },
+      "community-7": {
+        "role": "tertiary",
+        "displayName": "Community 7",
+        "canonical": "#50e6d2",
+        "tonalRamp": [
+          "#00120d",
+          "#003128",
+          "#005247",
+          "#007667",
+          "#009988",
+          "#4fbaaa",
+          "#8adbce",
+          "#c0fdf2"
+        ]
+      },
+      "community-8": {
+        "role": "tertiary",
+        "displayName": "Community 8",
+        "canonical": "#f06edc",
+        "tonalRamp": [
+          "#20001c",
+          "#46003e",
+          "#6f0c64",
+          "#9b258d",
+          "#c14cb0",
+          "#df7cce",
+          "#fca9ec",
+          "#ffd6ff"
+        ]
+      },
+      "community-9": {
+        "role": "tertiary",
+        "displayName": "Community 9",
+        "canonical": "#aad25a",
+        "tonalRamp": [
+          "#050f00",
+          "#1a2c00",
+          "#334c00",
+          "#4f6e00",
+          "#6f901a",
+          "#93b25a",
+          "#bad58e",
+          "#e3f8c1"
+        ]
+      },
+      "community-10": {
+        "role": "tertiary",
+        "displayName": "Community 10",
+        "canonical": "#6e96ff",
+        "tonalRamp": [
+          "#01052c",
+          "#0e1f56",
+          "#233b84",
+          "#3a5ab5",
+          "#597cdb",
+          "#81a2f4",
+          "#abc8ff",
+          "#d6eeff"
+        ]
+      },
+      "community-11": {
+        "role": "tertiary",
+        "displayName": "Community 11",
+        "canonical": "#ffaaaa",
+        "tonalRamp": [
+          "#1c0204",
+          "#3f1618",
+          "#652f31",
+          "#8f4a4b",
+          "#b36b6c",
+          "#d29191",
+          "#f0b9b8",
+          "#ffe2e1"
+        ]
+      },
+      "community-12": {
+        "role": "tertiary",
+        "displayName": "Community 12",
+        "canonical": "#c8c878",
+        "tonalRamp": [
+          "#0d0c00",
+          "#282700",
+          "#464503",
+          "#666519",
+          "#87873e",
+          "#a9a96e",
+          "#cccd9c",
+          "#f1f2cb"
+        ]
+      },
+      "community-other": {
+        "role": "tertiary",
+        "displayName": "Other Slate",
+        "canonical": "#5a6482",
+        "tonalRamp": [
+          "#070b15",
+          "#1f2435",
+          "#3a4157",
+          "#57607c",
+          "#78819f",
+          "#9ba4be",
+          "#c1c9de",
+          "#e8eeff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero question only, max 11ch, balanced."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Band titles; the closing call scales to clamp(2.6rem, 6.4vw, 6rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Chapter headings in the scrolling story."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Live prediction and headline result gaps."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose in Muted Ink; 16px root under 900px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions, axes, values, table cells, deltas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "button-glow",
+        "value": "0 8px 28px -10px rgba(122, 162, 255, 0.7)",
+        "purpose": "Soft blue light under the primary button at rest."
+      },
+      {
+        "name": "button-glow-hover",
+        "value": "0 12px 34px -10px rgba(122, 162, 255, 0.8)",
+        "purpose": "Primary button on hover."
+      },
+      {
+        "name": "marker-knockout",
+        "value": "0 0 0 4px #05060a",
+        "purpose": "Cuts pipeline markers out of their hairline track."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "House ease for CSS transitions (button, sky zoom, neighbourhood reveal)."
+      },
+      {
+        "name": "canvas-tween",
+        "value": "900ms ease-out quartic; 1300ms when the camera zooms, zoom interpolated in log space",
+        "purpose": "One colour/camera tween per chapter boundary."
+      },
+      {
+        "name": "sky-zoom",
+        "value": "transform 1.4s, opacity 1.1s, filter 1.1s",
+        "purpose": "Galaxy recedes (scale 2.6, opacity 0.22, blur 1.5px) behind the neighbourhood."
+      },
+      {
+        "name": "hood-reveal",
+        "value": "opacity 0.9s, transform 1.2s (scale 0.86 to 1)",
+        "purpose": "Neighbourhood graph enters."
+      },
+      {
+        "name": "drift",
+        "value": "60s ease-in-out infinite alternate, ±0.6% translate, scale 1 to 1.03",
+        "purpose": "The only ambient motion; removed under reduced motion."
+      },
+      {
+        "name": "button",
+        "value": "0.25s transform and shadow, 0.2s background",
+        "purpose": "Primary button hover lift."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "900px"
+      },
+      {
+        "name": "wide-limits",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one solid action: View the code on GitHub.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" class=\"ds-icon\"><path d=\"M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z\"/></svg> View the code on GitHub</a>",
+      "css": ".ds-icon { width: 1.05em; height: 1.05em; fill: currentColor; flex: none; } .ds-btn-primary { display: inline-flex; align-items: center; gap: 10px; background: #7aa2ff; color: #05060a; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; padding: 13px 20px; border-radius: 10px; box-shadow: 0 8px 28px -10px rgba(122, 162, 255, 0.7); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s; } .ds-btn-primary:hover { background: #93b4ff; transform: translateY(-1px); box-shadow: 0 12px 34px -10px rgba(122, 162, 255, 0.8); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid #7aa2ff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Button, Big",
+      "kind": "button",
+      "refersTo": "button-primary-big",
+      "description": "The closing call to the repository.",
+      "html": "<a class=\"ds-btn-big\" href=\"#\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" class=\"ds-icon\"><path d=\"M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z\"/></svg> Mohit-magic64/graph-galaxy</a>",
+      "css": ".ds-icon { width: 1.05em; height: 1.05em; fill: currentColor; flex: none; } .ds-btn-big { display: inline-flex; align-items: center; gap: 10px; background: #7aa2ff; color: #05060a; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 18px; text-decoration: none; padding: 16px 26px; border-radius: 10px; box-shadow: 0 8px 28px -10px rgba(122, 162, 255, 0.7); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s; } .ds-btn-big:hover { background: #93b4ff; transform: translateY(-1px); box-shadow: 0 12px 34px -10px rgba(122, 162, 255, 0.8); } .ds-btn-big:focus-visible { outline: 2px solid #7aa2ff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "Secondary action and in-story controls.",
+      "html": "<a class=\"ds-text-link\" href=\"#\">Read the results</a>",
+      "css": ".ds-text-link { font-family: Inter, system-ui, sans-serif; font-size: 17px; font-weight: 500; color: #eceef8; background: none; text-decoration: underline; text-decoration-color: rgba(122, 162, 255, 0.6); text-underline-offset: 0.25em; text-decoration-thickness: 1px; } .ds-text-link:hover { text-decoration-color: #7aa2ff; } .ds-text-link:focus-visible { outline: 2px solid #7aa2ff; outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Fixed top bar fading to clear over the sky.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-wordmark\" href=\"#\"><svg viewBox=\"0 0 20 20\" class=\"ds-mark\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"2.6\" fill=\"#eceef8\"/><circle cx=\"3.5\" cy=\"6\" r=\"1.4\" fill=\"#ff6384\"/><circle cx=\"16\" cy=\"4.5\" r=\"1.2\" fill=\"#36c5f0\"/><circle cx=\"15.5\" cy=\"15\" r=\"1.6\" fill=\"#ffc43d\"/><circle cx=\"5\" cy=\"16\" r=\"1.1\" fill=\"#78dc8c\"/><path d=\"M10 10 3.5 6M10 10 16 4.5M10 10l5.5 5M10 10l-5 6\" stroke=\"#7aa2ff\" stroke-width=\"1.1\" fill=\"none\" opacity=\"0.7\"/></svg>graph-galaxy</a><nav class=\"ds-nav-links\"><a href=\"#\">Results</a><a href=\"#\">Limits</a><a class=\"ds-gh\" href=\"#\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" class=\"ds-icon\"><path d=\"M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z\"/></svg> GitHub</a></nav></header>",
+      "css": ".ds-icon { width: 1.05em; height: 1.05em; fill: currentColor; flex: none; } .ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 32px; background: linear-gradient(to bottom, rgba(5, 6, 10, 0.92), rgba(5, 6, 10, 0)); } .ds-wordmark { display: inline-flex; align-items: center; gap: 10px; font-family: Archivo, Inter, system-ui, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: #eceef8; text-decoration: none; } .ds-mark { width: 22px; height: 22px; } .ds-nav-links { display: flex; gap: 26px; align-items: center; font-family: Inter, system-ui, sans-serif; font-size: 15px; } .ds-nav-links a { color: #a3a8c3; text-decoration: none; } .ds-nav-links a:hover { color: #eceef8; } .ds-nav-links a:focus-visible { outline: 2px solid #7aa2ff; outline-offset: 3px; border-radius: 4px; } .ds-nav-links .ds-gh { display: inline-flex; gap: 7px; align-items: center; color: #eceef8; }"
+    },
+    {
+      "name": "Sky Caption",
+      "kind": "custom",
+      "refersTo": "sky-caption",
+      "description": "Mono caption and legend along the pinned galaxy.",
+      "html": "<div class=\"ds-caption\"><span>199,744 Weibo users, placed by a graph neural network · colour: community</span><span class=\"ds-legend\"><span class=\"ds-sw\" style=\"background:#ff6384\"></span><span class=\"ds-sw\" style=\"background:#36c5f0\"></span><span class=\"ds-sw\" style=\"background:#ffc43d\"></span><span class=\"ds-sw\" style=\"background:#78dc8c\"></span><span class=\"ds-sw\" style=\"background:#b482ff\"></span></span></div>",
+      "css": ".ds-caption { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; padding: 16px 24px; background: #05060a; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; color: #a3a8c3; } .ds-legend { display: inline-flex; gap: 4px; } .ds-sw { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }"
+    },
+    {
+      "name": "Readout",
+      "kind": "custom",
+      "refersTo": "readout-value",
+      "description": "Live model prediction with a signed delta.",
+      "html": "<div class=\"ds-readout\"><p class=\"ds-readout-value\">62%</p><p class=\"ds-readout-label\">likely to retweet, with 4 of 14 friends retweeting <span class=\"ds-delta ds-up\">+8 pts</span></p></div>",
+      "css": ".ds-readout { padding: 18px 0 4px; border-top: 1px solid rgba(163, 168, 195, 0.16); background: #05060a; font-family: Inter, system-ui, sans-serif; color: #a3a8c3; } .ds-readout p { margin: 0; } .ds-readout-value { font-family: Archivo, Inter, system-ui, sans-serif; font-weight: 800; font-size: 4rem; letter-spacing: -0.04em; line-height: 1; color: #eceef8; font-variant-numeric: tabular-nums; } .ds-readout-label { font-size: 0.98rem; } .ds-delta { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.88rem; margin-left: 4px; } .ds-up { color: #338ced; } .ds-down { color: #eb6263; }"
+    },
+    {
+      "name": "Limit Item",
+      "kind": "card",
+      "description": "Hairline-topped term and explanation; the page's container in place of cards.",
+      "html": "<dl class=\"ds-limit\"><div><dt>Attention is not cause</dt><dd>Wide lines show where the model looked, not who actually changed anyone’s mind.</dd></div></dl>",
+      "css": ".ds-limit { margin: 0; max-width: 300px; background: #05060a; } .ds-limit div { border-top: 1px solid rgba(163, 168, 195, 0.16); padding-top: 18px; } .ds-limit dt { font-family: Archivo, Inter, system-ui, sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.015em; margin-bottom: 8px; color: #eceef8; } .ds-limit dd { margin: 0; font-family: Inter, system-ui, sans-serif; color: #a3a8c3; line-height: 1.6; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pinned Sky",
+    "overview": "**Creative North Star: \"The Pinned Sky\"**\n\ngraph-galaxy is drawn on near-black space, and the data is the only thing that glows. One field of points, coloured by the twelve community hues and added together as light, stays pinned beside the reading column while the words scroll past and change what it shows. Everything else on the page is quiet: cool off-white type, blue-grey hairlines, one blue reserved for what you can press. The interactive app in `web/src/` and the public page in `web/site/` share this world; the page carries it to full scale with a display face the app never had.\n\nDensity is low and the measure is narrow. Story text sits in a column about 31em wide with generous vertical air between chapters; full-width bands for results, findings, limits and the build follow the sky with the same ground and a single hairline above them. Numbers are set either very large in the display face (a headline result, a live prediction) or small in mono (captions, axes, table cells), never in between.\n\nMotion is one gesture per change of state: an eased camera and colour tween when a chapter boundary is crossed, plus a slow 60-second drift of the whole sky. Nothing else animates. Reduced motion swaps states instantly and stops the drift.",
+    "keyCharacteristics": [
+      "Near-black ground (#05060a) everywhere, including the canvas fill, so the sky has no edge.",
+      "Saturated colour belongs to data only: community hues, the retweet amber, the diverging blue/red.",
+      "Additive, glowing points: overlaps sum to light and dense cores bloom instead of clipping.",
+      "Archivo 800 display, tight and large; Inter body; JetBrains Mono for every measurement.",
+      "One interactive blue (#7aa2ff) for buttons, links, focus rings and attention edges.",
+      "Hairline structure, no cards, no panels on the page."
+    ],
+    "rules": [
+      {
+        "name": "The Data Owns The Colour Rule",
+        "body": "Saturated hues appear only where they encode data. Interface chrome is neutral, with Signal Blue the single exception.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Blue Rule",
+        "body": "Signal Blue marks what can be pressed or what the model attends to. Do not use it for decoration, headings, or background fills larger than a button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same Ground Rule",
+        "body": "Canvas, bands, close and footer all paint Deep Space exactly. Layering is by hairline, never by a second background tone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measured In Mono Rule",
+        "body": "A number that is a measurement (AUC, percentage in a caption, axis tick, table cell) is set in JetBrains Mono with tabular figures. A number that is the point of a section is set in Archivo 800.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tight Display Rule",
+        "body": "Archivo is always tracked negative (-0.015em to -0.04em) and set with `text-wrap: balance`. Body text uses `text-wrap: pretty`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Light Not Lift Rule",
+        "body": "Nothing casts a dark shadow. The only shadow is blue light under the one primary action.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** paint every surface, including canvas fills, Deep Space (#05060a) exactly.",
+      "**Do** reserve Signal Blue (#7aa2ff) for actions, link underlines, focus and model attention.",
+      "**Do** set measurements in JetBrains Mono with tabular figures, and headline numbers in Archivo 800.",
+      "**Do** draw data points additively so overlaps add up to light, and keep their hues from `web/src/colors.ts`.",
+      "**Do** separate sections with a single hairline (rgba(163, 168, 195, 0.16)), not with tone or boxes.",
+      "**Do** move the sky with one eased tween per state change, and swap instantly under reduced motion.",
+      "**Do** give every chart a text key and a table view of its numbers."
+    ],
+    "donts": [
+      "**Don't** introduce a second interface accent or use community hues for chrome, headings or buttons.",
+      "**Don't** put landing-page content in cards; the sky and the bands are its only containers. (The app's floating controls use translucent blurred panels, rgba(14, 16, 28, 0.78) at 14px radius; that is the app's tool chrome, not a page pattern.)",
+      "**Don't** cast dark drop shadows; the only shadow is the blue glow under the primary button.",
+      "**Don't** animate anything beyond the chapter tweens and the slow drift.",
+      "**Don't** set Inter as the display face or set Archivo with positive tracking."
+    ]
+  }
+}

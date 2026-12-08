@@ -1,0 +1,49 @@
+{
+ "inputs": {
+  "x_node": "[B, 50, 9]: [has_acted, is_ego, standardised vertex features]",
+  "adj": "[B, 50, 50] 0/1, no self-loops",
+  "hand": "[B, 8] scaled"
+ },
+ "d_node": 9,
+ "hand_features": [
+  "ego_degree",
+  "active_neighbors",
+  "active_neighbor_frac",
+  "active_total",
+  "active_total_frac",
+  "active_2hop",
+  "active_components",
+  "active_subgraph_density"
+ ],
+ "hand_mean": [
+  16.451526641845703,
+  7.567286491394043,
+  0.4171484410762787,
+  7.855943202972412,
+  0.16040554642677307,
+  0.2844313383102417,
+  2.4845962524414062,
+  0.4264342784881592
+ ],
+ "hand_std": [
+  7.336414337158203,
+  8.353819847106934,
+  0.23303638398647308,
+  8.412094116210938,
+  0.17137411236763,
+  0.6698130369186401,
+  3.069910764694214,
+  0.33509013056755066
+ ],
+ "test_metrics": {
+  "auc_roc": 0.8112399899545473,
+  "auc_pr": 0.5704440202987493,
+  "f1": 0.571140983180726,
+  "precision": 0.47034600780790414,
+  "recall": 0.7269195801305893,
+  "positive_rate": 0.24844962358474731,
+  "threshold": 0.5702040195465088,
+  "epochs_run": 8,
+  "seconds": 7960.42528963089
+ }
+}

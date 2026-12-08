@@ -1,0 +1,127 @@
+{
+ "instances": 779164,
+ "positive_rate": 0.25,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "models": {
+  "heuristic": {
+   "auc_roc": 0.4185,
+   "auc_roc_std": 0.0032,
+   "auc_pr": 0.2042,
+   "auc_pr_std": 0.0019,
+   "per_seed": [
+    0.4156,
+    0.4219,
+    0.4178
+   ]
+  },
+  "logreg": {
+   "auc_roc": 0.716,
+   "auc_roc_std": 0.0034,
+   "auc_pr": 0.4223,
+   "auc_pr_std": 0.0045,
+   "per_seed": [
+    0.7185,
+    0.7122,
+    0.7174
+   ]
+  },
+  "logreg_vf": {
+   "auc_roc": 0.7668,
+   "auc_roc_std": 0.0022,
+   "auc_pr": 0.5049,
+   "auc_pr_std": 0.0032,
+   "per_seed": [
+    0.7689,
+    0.7645,
+    0.767
+   ]
+  },
+  "gat": {
+   "auc_roc": 0.8092,
+   "auc_roc_std": 0.0018,
+   "auc_pr": 0.5683,
+   "auc_pr_std": 0.0031,
+   "per_seed": [
+    0.8112,
+    0.8081,
+    0.8082
+   ]
+  },
+  "gcn": {
+   "auc_roc": 0.7967,
+   "auc_roc_std": 0.0007,
+   "auc_pr": 0.5454,
+   "auc_pr_std": 0.0016,
+   "per_seed": [
+    0.7964,
+    0.7963,
+    0.7975
+   ]
+  },
+  "gat_dw": {
+   "auc_roc": 0.8275,
+   "auc_roc_std": 0.0013,
+   "auc_pr": 0.5989,
+   "auc_pr_std": 0.0022,
+   "per_seed": [
+    0.8288,
+    0.8262,
+    0.8274
+   ]
+  }
+ },
+ "features": [
+  {
+   "feature": "ego_degree",
+   "auc": 0.441,
+   "mean_retweeted": 15.273,
+   "mean_not": 16.84
+  },
+  {
+   "feature": "active_neighbors",
+   "auc": 0.407,
+   "mean_retweeted": 5.735,
+   "mean_not": 8.176
+  },
+  {
+   "feature": "active_neighbor_frac",
+   "auc": 0.419,
+   "mean_retweeted": 0.361,
+   "mean_not": 0.436
+  },
+  {
+   "feature": "active_total",
+   "auc": 0.423,
+   "mean_retweeted": 6.135,
+   "mean_not": 8.426
+  },
+  {
+   "feature": "active_total_frac",
+   "auc": 0.423,
+   "mean_retweeted": 0.125,
+   "mean_not": 0.172
+  },
+  {
+   "feature": "active_2hop",
+   "auc": 0.541,
+   "mean_retweeted": 0.398,
+   "mean_not": 0.245
+  },
+  {
+   "feature": "active_components",
+   "auc": 0.353,
+   "mean_retweeted": 1.506,
+   "mean_not": 2.814
+  },
+  {
+   "feature": "active_subgraph_density",
+   "auc": 0.69,
+   "mean_retweeted": 0.593,
+   "mean_not": 0.37
+  }
+ ]
+}

@@ -8,3 +8,7 @@ results/partial/
 *.onnx
 logs/
 web/public/data/
+
+# The public landing page ships these aggregated files on purpose.
+!web/site/public/data/
+!web/site/public/data/model.onnx

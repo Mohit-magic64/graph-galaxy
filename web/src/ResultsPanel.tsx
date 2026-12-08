@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { FEATURE_LABELS } from './featureLabels'
 
 export type Evaluation = {
   source: string
@@ -10,16 +11,6 @@ export type Evaluation = {
 }
 export type FeatureInsight = { feature: string; auc: number; mean_retweeted: number; mean_not: number }
 
-const FEATURE_LABELS: Record<string, string> = {
-  ego_degree: 'Number of friends',
-  active_neighbors: 'Friends who retweeted',
-  active_neighbor_frac: 'Share of friends who retweeted',
-  active_total: 'Anyone nearby who retweeted',
-  active_total_frac: 'Share of network who retweeted',
-  active_2hop: 'Friends-of-friends who retweeted',
-  active_components: 'Separate groups of retweeting friends',
-  active_subgraph_density: 'How tightly retweeting friends know each other',
-}
 
 // Validated diverging pair on the panel surface (dataviz validator, dark mode, #0e101a): all checks pass.
 const ABOVE = '#338ced'
