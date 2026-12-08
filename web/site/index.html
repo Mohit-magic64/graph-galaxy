@@ -8,9 +8,8 @@
       name="description"
       content="A graph neural network trained on 779,164 Weibo retweet decisions, explained from the whole network down to one person. GAT 0.809 AUC over 3 seeds."
     />
-    <meta name="theme-color" content="#05060a" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="./fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
@@ -52,11 +51,12 @@
                 <svg viewBox="0 0 16 16" aria-hidden="true" class="icon"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" /></svg>
                 View the code on GitHub
               </a>
-              <a class="text-link" href="#results">Read the results</a>
+              <a class="button secondary" href="#results">Read the results</a>
             </div>
             <p class="headline-stat">
-              The graph model ranks retweeters correctly <strong data-fill="gat-pct">81%</strong> of the time, against
-              <strong data-fill="lr-pct">77%</strong> for the best model that ignores the network.
+              <span class="big-num" data-fill="gat-pct">81%</span>
+              <strong>How often the graph model ranks a retweeter above a non-retweeter</strong>
+              <span>against <strong data-fill="lr-pct">77%</strong> for the best model that ignores the network</span>
             </p>
           </section>
 
@@ -169,7 +169,7 @@
             retweeter above a non-retweeter: 50% is a coin flip.
           </p>
         </div>
-        <div class="scoreboard" role="img" aria-label="Test AUC-ROC for six models, three seeds each"></div>
+        <div class="scoreboard card" role="img" aria-label="Test AUC-ROC for six models, three seeds each"></div>
         <p class="chart-key">
           <span class="key-dot" aria-hidden="true"></span> one run
           <span class="key-tick" aria-hidden="true"></span> mean of three
@@ -194,7 +194,7 @@
             scattered retweeters predicts less, and in this data, more of them points the other way.
           </p>
         </div>
-        <div class="features" role="img" aria-label="How well each single feature predicts a retweet, around a 0.5 coin flip"></div>
+        <div class="features card" role="img" aria-label="How well each single feature predicts a retweet, around a 0.5 coin flip"></div>
         <p class="fine">
           Score of each feature on its own, all 779,164 decisions. Left of the line, more of it means less likely to
           retweet. The reversed crowd effect probably comes from how the dataset picked its examples, so treat it as a
@@ -246,7 +246,7 @@
       <section class="close" aria-labelledby="close-title">
         <h2 id="close-title">Read the code. Rerun the numbers.</h2>
         <p>The pipeline, the app and every result on this page are in the repository.</p>
-        <a class="button big" href="https://github.com/Mohit-magic64/graph-galaxy">
+        <a class="button" href="https://github.com/Mohit-magic64/graph-galaxy">
           <svg viewBox="0 0 16 16" aria-hidden="true" class="icon"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" /></svg>
           Mohit-magic64/graph-galaxy
         </a>

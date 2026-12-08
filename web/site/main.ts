@@ -2,7 +2,7 @@ import './site.css'
 import { Sky, type GalaxyData, type SkyMode } from './galaxy'
 import { Hood } from './hood'
 import { featureBars, numbersTable, scoreboard, type Results } from './charts'
-import { COMMUNITY_PALETTE, rampCss } from '../src/colors'
+import { ACCENT, COMMUNITY, rgbCss, seqCss } from './palette'
 
 const $ = <T extends Element = HTMLElement>(sel: string) => document.querySelector(sel) as T
 const fill = (key: string, text: string) =>
@@ -76,17 +76,17 @@ async function main() {
   const [pLo, pHi] = s.predRange
   const legendFor = (state: State) => {
     if (state === 'isolate')
-      return `<span class="sw" style="background:rgb(${COMMUNITY_PALETTE[0].join(',')})"></span> community 1`
+      return `<span class="sw" style="background:${rgbCss(COMMUNITY[0])}"></span> community 1`
     if (state === 'community')
-      return `<span class="swatches">${COMMUNITY_PALETTE.slice(0, 8)
-        .map((c) => `<span class="sw" style="background:rgb(${c.join(',')})"></span>`)
+      return `<span class="swatches">${COMMUNITY
+        .map((c) => `<span class="sw" style="background:${rgbCss(c)}"></span>`)
         .join('')}</span> 8 largest`
     if (state === 'retweet' || state === 'pred') {
-      const stops = [0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => rampCss(t)).join(',')
+      const stops = [0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => seqCss(t)).join(',')
       const [a, b] = state === 'retweet' ? ['0%', '100%'] : [`${Math.round(pLo * 100)}%`, `${Math.round(pHi * 100)}%`]
       return `${a} <span class="ramp" style="background:linear-gradient(90deg,${stops})"></span> ${b}`
     }
-    return `<span class="sw" style="background:#ffc43d"></span> retweeted · wider line = more attention`
+    return `<span class="sw" style="background:${ACCENT}"></span> retweeted · thicker line = more attention`
   }
   const caption = (state: State) =>
     state === 'hood' || state === 'try' ? CAPTIONS[state] : `${fmt.format(galaxy.users)} Weibo users, placed by a graph neural network · ${CAPTIONS[state]}`

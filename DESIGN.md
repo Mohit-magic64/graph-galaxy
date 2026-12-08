@@ -2,243 +2,294 @@
 name: graph-galaxy
 description: What a graph neural network learns about social influence, shown on its own map of 199,744 Weibo users.
 colors:
-  space: "#05060a"
-  ink: "#eceef8"
-  muted: "#a3a8c3"
-  faint: "#868ca8"
-  hair: "rgba(163, 168, 195, 0.16)"
-  signal-blue: "#7aa2ff"
-  signal-blue-hover: "#93b4ff"
-  retweet-amber: "#ffc43d"
-  above-blue: "#338ced"
-  below-red: "#eb6263"
-  node-friend: "#4a5070"
-  node-distant: "#2c3148"
-  community-1: "#ff6384"
-  community-2: "#36c5f0"
-  community-3: "#ffc43d"
-  community-4: "#78dc8c"
-  community-5: "#b482ff"
-  community-6: "#ff8c46"
-  community-7: "#50e6d2"
-  community-8: "#f06edc"
-  community-9: "#aad25a"
-  community-10: "#6e96ff"
-  community-11: "#ffaaaa"
-  community-12: "#c8c878"
-  community-other: "#5a6482"
+  accent: "#ff385c"
+  accent-active: "#e00b41"
+  on-accent: "#ffffff"
+  canvas: "#ffffff"
+  soft: "#f7f7f7"
+  strong: "#f2f2f2"
+  hair: "#dddddd"
+  hair-soft: "#ebebeb"
+  border-strong: "#c1c1c1"
+  ink: "#222222"
+  body: "#3f3f3f"
+  muted: "#6a6a6a"
+  up: "#1b64be"
+  down: "#c13515"
+  node-friend: "#9a9a9a"
+  node-distant: "#d0d0d0"
+  data-other: "#c1c1c1"
+  data-dim: "#e4e4e4"
+  cat-blue: "#257de0"
+  cat-orange: "#f47230"
+  cat-teal: "#00b894"
+  cat-amber: "#f2a600"
+  cat-pink: "#ee7fac"
+  cat-green: "#008a17"
+  cat-violet: "#6a4ce2"
+  cat-red: "#ec4647"
+  seq-1: "#84b9f3"
+  seq-2: "#519ced"
+  seq-3: "#257de0"
+  seq-4: "#1b64be"
+  seq-5: "#0f4a96"
+  seq-6: "#0e3d7e"
 typography:
   display:
-    fontFamily: "Archivo, Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.7rem, 5.4vw, 5.6rem)"
-    fontWeight: 800
-    lineHeight: 0.98
-    letterSpacing: "-0.038em"
-  headline:
-    fontFamily: "Archivo, Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.1rem, 4.2vw, 4rem)"
-    fontWeight: 800
-    lineHeight: 1
-    letterSpacing: "-0.035em"
-  title:
-    fontFamily: "Archivo, Inter, system-ui, sans-serif"
-    fontSize: "clamp(1.75rem, 2.6vw, 2.5rem)"
+    fontFamily: "Inter, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
+    fontSize: "clamp(2rem, 3.3vw, 2.75rem)"
     fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: "-0.028em"
-  numeral:
-    fontFamily: "Archivo, Inter, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 5vw, 4.6rem)"
-    fontWeight: 800
-    lineHeight: 1
-    letterSpacing: "-0.04em"
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "Inter, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
+    fontSize: "28px"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.01em"
+  title:
+    fontFamily: "Inter, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
+    fontSize: "clamp(1.375rem, 1.9vw, 1.75rem)"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
+  stat:
+    fontFamily: "Inter, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
+    fontSize: "64px"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-1px"
+    fontFeature: "tnum"
+  result:
+    fontFamily: "Inter, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
+    fontSize: "40px"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.5px"
     fontFeature: "tnum"
   body:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "17px"
+    fontFamily: "Inter, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
+    fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.6
-  label:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
-    fontSize: "12.5px"
-    fontWeight: 400
+    lineHeight: 1.5
     fontFeature: "tnum"
+  body-small:
+    fontFamily: "Inter, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.43
+  label:
+    fontFamily: "Inter, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: 1.23
 rounded:
   focus: "4px"
-  skip: "8px"
-  button: "10px"
+  sm: "8px"
+  md: "14px"
+  pill: "9999px"
   dot: "50%"
 spacing:
-  gutter: "clamp(20px, 4vw, 56px)"
-  actions-gap: "22px"
-  hero-gap: "26px"
-  chapter-gap: "16px"
-  band-head-gap: "52px"
-  band-top: "clamp(90px, 13vh, 150px)"
-  band-bottom: "clamp(60px, 9vh, 100px)"
+  gutter: "clamp(20px, 4vw, 48px)"
+  section: "64px"
+  card: "24px"
+  grid-gap: "16px"
+  band-head: "32px"
+  actions-gap: "12px"
 components:
   button-primary:
-    backgroundColor: "{colors.signal-blue}"
-    textColor: "{colors.space}"
-    rounded: "{rounded.button}"
-    padding: "13px 20px"
-  button-primary-hover:
-    backgroundColor: "{colors.signal-blue-hover}"
-    textColor: "{colors.space}"
-  button-primary-big:
-    backgroundColor: "{colors.signal-blue}"
-    textColor: "{colors.space}"
-    rounded: "{rounded.button}"
-    padding: "16px 26px"
-  text-link:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.sm}"
+    padding: "14px 24px"
+    height: "48px"
+  button-primary-active:
+    backgroundColor: "{colors.accent-active}"
+    textColor: "{colors.on-accent}"
+  button-secondary:
+    backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
-    padding: "0"
+    rounded: "{rounded.sm}"
+    padding: "14px 24px"
+    height: "48px"
+  button-secondary-hover:
+    backgroundColor: "{colors.soft}"
+    textColor: "{colors.ink}"
+  button-secondary-active:
+    backgroundColor: "{colors.strong}"
+    textColor: "{colors.ink}"
   nav-link:
     textColor: "{colors.muted}"
-  sky-caption:
+    rounded: "{rounded.pill}"
+    padding: "10px 14px"
+  nav-link-hover:
+    backgroundColor: "{colors.soft}"
+    textColor: "{colors.ink}"
+  caption-pill:
+    backgroundColor: "{colors.canvas}"
     textColor: "{colors.muted}"
     typography: "{typography.label}"
-  readout-value:
+    rounded: "{rounded.pill}"
+    padding: "8px 14px"
+  card:
+    backgroundColor: "{colors.canvas}"
+    rounded: "{rounded.md}"
+    padding: "24px"
+  readout:
+    backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
-    typography: "{typography.numeral}"
+    typography: "{typography.stat}"
+    rounded: "{rounded.md}"
+    padding: "20px 24px"
 ---
 
 # Design System: graph-galaxy
 
 ## Overview
 
-**Creative North Star: "The Pinned Sky"**
+**Creative North Star: "The Paper Atlas"**
 
-graph-galaxy is drawn on near-black space, and the data is the only thing that glows. One field of points, coloured by the twelve community hues and added together as light, stays pinned beside the reading column while the words scroll past and change what it shows. Everything else on the page is quiet: cool off-white type, blue-grey hairlines, one blue reserved for what you can press. The interactive app in `web/src/` and the public page in `web/site/` share this world; the page carries it to full scale with a display face the app never had.
+The landing page is a clean printed map on white. The data is the only colourful thing on it: eight clear category hues and one blue ramp, drawn as ink dots on the page's own white. Everything around the map is plain and calm: a single family (Inter) at modest weights, near-black ink, grey hairlines, and soft rounded cards that hold results, limits and steps. One coral-red accent marks the main action and the "retweeted" state, and nothing else.
 
-Density is low and the measure is narrow. Story text sits in a column about 31em wide with generous vertical air between chapters; full-width bands for results, findings, limits and the build follow the sky with the same ground and a single hairline above them. Numbers are set either very large in the display face (a headline result, a live prediction) or small in mono (captions, axes, table cells), never in between.
+The page reads like a friendly reference work. Headings are firm but not shouted. Exactly one style of number is loud (64px bold) and it appears twice: the headline result in the hero and the live prediction in the interactive chapter. Sections follow a steady 64px beat with hairlines between them. Depth is a single gentle lift, used only on things that float over the map.
 
-Motion is one gesture per change of state: an eased camera and colour tween when a chapter boundary is crossed, plus a slow 60-second drift of the whole sky. Nothing else animates. Reduced motion swaps states instantly and stops the drift.
+The interactive app in `web/src/` keeps its own dark-ground palette (`web/src/colors.ts`); this record describes the landing page in `web/site/`, whose data colours live in `web/site/palette.ts`.
 
 **Key Characteristics:**
-- Near-black ground (#05060a) everywhere, including the canvas fill, so the sky has no edge.
-- Saturated colour belongs to data only: community hues, the retweet amber, the diverging blue/red.
-- Additive, glowing points: overlaps sum to light and dense cores bloom instead of clipping.
-- Archivo 800 display, tight and large; Inter body; JetBrains Mono for every measurement.
-- One interactive blue (#7aa2ff) for buttons, links, focus rings and attention edges.
-- Hairline structure, no cards, no panels on the page.
+- White canvas (#ffffff), with soft grey (#f7f7f7) for the closing section and footer.
+- One family, Inter, at 400 to 700; tabular figures on by default.
+- One accent, used for the primary button and the "retweeted" state only.
+- Data dots drawn ink-on-paper: the mean colour per pixel, more opaque where dots pile up, over a faint blurred tint.
+- Cards with 14px corners and a 1px hairline, no shadow; buttons at 8px; pills for nav links and map captions.
+- One shadow tier, kept for elements floating over the map.
 
 ## Colors
 
-A dark field of cool neutrals, lit only by data hues and a single interface blue.
+White paper and neutral greys, with colour reserved for the data and a single accent.
 
 ### Primary
-- **Signal Blue** (signal-blue): the only interface colour. The solid GitHub button, link underlines (at 60% alpha), focus rings, text selection (35% alpha), the ego node's attention edges, scoreboard seed dots, and the pipeline markers. Hover lifts it to **Signal Blue, Lit** (signal-blue-hover).
+- **Signal Coral** (accent): the solid primary button ("View the code on GitHub") and the fill of friends who retweeted in the neighbourhood graph. Pressed, it deepens to **Signal Coral, Pressed** (accent-active). Text on it is white (on-accent). A 16% tint of it is the text-selection colour.
 
 ### Secondary
-- **Retweet Amber** (retweet-amber): one state, "this person retweeted". Active friends in the neighbourhood and their legend swatch. It shares its value with community hue 3 by design of the app palette.
-- **Above Blue** (above-blue) and **Below Red** (below-red): the diverging pair. Feature bars that raise or lower the odds, and the up/down delta beside the live prediction. Never used outside a signed comparison.
+- **Rise Blue** (up) and **Fall Brick** (down): text colour for the prediction delta in the readout, up or down. Darker than the chart pair so small text stays legible.
 
 ### Tertiary
-- **The Community Twelve** (community-1 to community-12): twelve hues picked to stay distinct on near-black, from `COMMUNITY_PALETTE` in `web/src/colors.ts`. They colour points by community and appear in miniature in the wordmark. Communities past twelve fall to **Other Slate** (community-other) at lower alpha.
-- **Magma Ramp** (defined in `web/src/colors.ts`, dark violet `rgb(40,20,80)` through magenta and amber to pale yellow `rgb(250,240,160)`): every continuous measure (retweet rate, model prediction, active friends, degree). It is a sequential ramp, not a set of tokens; sample it, never pick single stops from it as accents.
+- **The Category Eight** (cat-blue, cat-orange, cat-teal, cat-amber, cat-pink, cat-green, cat-violet, cat-red): communities, in this fixed order, validated for a white surface. Four of them also colour the wordmark's dots. Cat-blue doubles as the scoreboard seed dots and, with cat-red, as the diverging pair in the feature bars (above / below a coin flip). Communities past the eighth take **Pebble** (data-other); everyone dimmed in the isolate view takes **Mist** (data-dim).
+- **Single Blue Ramp** (seq-1 to seq-6, light to dark): every continuous measure (retweet rate, model prediction). Its lightest step is still clearly visible on white.
 
 ### Neutral
-- **Deep Space** (space): the ground of every surface, the canvas fill, the text on the blue button, and the paint-order halo behind SVG labels.
-- **Cool Ink** (ink): headings, emphasised numbers, active labels.
-- **Muted Ink** (muted): body copy in chapters and bands, nav links, captions.
-- **Faint Ink** (faint): notes, fine print, axis labels, table headers, footer. The page raises this from the app's `#6c7190` for legibility on long text.
-- **Hairline** (hair): every rule and divider: band tops, readout and stat rules, table rows, chart axes, the pipeline track.
-- **Friend Slate** (node-friend) and **Distant Slate** (node-distant): inactive friends and friends-of-friends in the neighbourhood graph.
+- **Canvas** (canvas): page ground, map ground (the canvas is filled with it exactly), cards, pills, the readout.
+- **Soft** (soft): closing section, footer, nav-pill hover, secondary-button hover, scoreboard row hover.
+- **Strong** (strong): pressed secondary button, pipeline step-number discs.
+- **Hairline** (hair): card borders, section tops, nav bottom.
+- **Hairline, Soft** (hair-soft): chart tracks and axes, table rows.
+- **Border, Strong** (border-strong): chance line, feature-bar midline, node hover ring.
+- **Ink** (ink): headings, emphasised numbers, the ego node, attention edges, focus rings, secondary-button outline.
+- **Body** (body): prose. **Muted** (muted): notes, captions, axis labels, nav links at rest.
+- **Friend Grey** (node-friend) and **Distant Grey** (node-distant): inactive friends and friends-of-friends in the neighbourhood.
 
 ### Named Rules
-**The Data Owns The Colour Rule.** Saturated hues appear only where they encode data. Interface chrome is neutral, with Signal Blue the single exception.
+**The Single Signal Rule.** Signal Coral appears on the primary button and the "retweeted" state only. It is never a heading, link, border, chart series or background.
 
-**The One Blue Rule.** Signal Blue marks what can be pressed or what the model attends to. Do not use it for decoration, headings, or background fills larger than a button.
+**The Ink Interface Rule.** Interface states that are not the primary action use Ink and the greys: focus rings, attention edges, outlines, hover fills.
 
-**The Same Ground Rule.** Canvas, bands, close and footer all paint Deep Space exactly. Layering is by hairline, never by a second background tone.
+**The Data Owns The Hue Rule.** Every other saturated colour on the page encodes data, from `web/site/palette.ts`.
 
 ## Typography
 
-**Display Font:** Archivo, self-hosted variable woff2 (with Inter, system-ui)
-**Body Font:** Inter, self-hosted variable woff2 (with system-ui)
-**Label/Mono Font:** JetBrains Mono, self-hosted (with ui-monospace)
+**Display Font:** Inter (self-hosted variable woff2; fallback -apple-system, system-ui, Roboto, Helvetica Neue)
+**Body Font:** Inter
+**Label/Mono Font:** none; labels and numbers are Inter with tabular figures.
 
-**Character:** A heavy, tightly tracked grotesque for claims and numbers, over the app's own quiet Inter, with a mono for anything measured.
+**Character:** One friendly grotesque doing every job, with hierarchy carried by size and weight steps rather than by a second face.
 
 ### Hierarchy
-- **Display** (Archivo 800, clamp 2.7 to 5.6rem, 0.98): the hero question only, capped at 11ch and balanced.
-- **Headline** (Archivo 800, clamp 2.1 to 4rem, 1.0): band titles. The closing call scales further (clamp 2.6 to 6rem, 0.96, 12ch).
-- **Title** (Archivo 700, clamp 1.75 to 2.5rem, 1.08): chapter headings in the scrolling story. Limit terms use Archivo 700 at 1.3rem.
-- **Numeral** (Archivo 800, clamp 3 to 4.6rem, tabular): the live prediction and the three result gaps (clamp 2.4 to 3.6rem). Big numbers are display type, not body.
-- **Body** (Inter 400, 17px root / 16px under 900px, 1.6): chapter and band prose in Muted Ink, lede at 1.12rem, notes at 0.9rem in Faint Ink. Measure 31 to 38em.
-- **Label** (JetBrains Mono 400 to 500, 11 to 14px, tabular): sky caption, chart axes and values, table cells, deltas, ranges. Scoreboard group labels add uppercase with 0.04em tracking.
+- **Display** (700, clamp 2 to 2.75rem, 1.15, -0.02em): the hero question only, max 14ch, balanced.
+- **Headline** (700, 28px, 1.25): band titles. The closing call steps up (clamp 1.75 to 2.25rem, 1.2).
+- **Title** (600, clamp 1.375 to 1.75rem, 1.2): chapter headings in the scrolling story.
+- **Stat** (700, 64px, 1.1, -1px; 52px under 900px): the one loud number. Only the hero result and the live prediction.
+- **Result** (700, 40px, 1.1): the three model gaps in their cards.
+- **Body** (400, 16px, 1.5): prose in Body grey; lede 1.125rem / 1.55; measure about 30 to 38em.
+- **Body Small** (400, 0.875rem, 1.43): notes, card copy, limits, fine print, readout label.
+- **Label** (500 to 700, 12 to 13px): map caption, axes, chart group labels (700, uppercase, 0.02em).
 
 ### Named Rules
-**The Measured In Mono Rule.** A number that is a measurement (AUC, percentage in a caption, axis tick, table cell) is set in JetBrains Mono with tabular figures. A number that is the point of a section is set in Archivo 800.
+**The One Loud Number Rule.** 64px bold is spent on two numbers in the whole page. Every other figure is 40px or smaller.
 
-**The Tight Display Rule.** Archivo is always tracked negative (-0.015em to -0.04em) and set with `text-wrap: balance`. Body text uses `text-wrap: pretty`.
+**The Modest Weight Rule.** Nothing is heavier than 700, and headings stay at or below 2.75rem.
 
 ## Layout
 
-On wide screens the story and the sky share a two-column grid: the story column takes `minmax(340px, 40%)` with a left gutter, and the sky fills the rest to the viewport edge, `position: sticky` at full viewport height. The hero is 86svh, each chapter at least 80svh with 12vh vertical padding, and the interactive chapter 115svh so the reader can play before it scrolls away.
+On wide screens a two-column grid puts the story in `minmax(340px, 40%)` at the left gutter and pins the map, `position: sticky` and full viewport height, across the rest. The hero is 86svh with room under the 80px fixed nav; chapters are at least 80svh with 12vh padding; the interactive chapter is 115svh.
 
-After the story, full-width bands take over at the gutter (clamp 20 to 56px). A band head is a two-column grid (0.9fr / 1.1fr) with the headline left and its explanation right, aligned to the baseline end. Results gaps sit in three columns, limits in an auto-fit grid (min 260px, five across at 1200px and up), the build pipeline in four steps on a single track.
+After the story, full-width bands run on a 64px section beat with a 1280px content cap. A band head is two columns (0.9fr / 1.1fr), headline left and explanation right. Results gaps sit in three cards, limits in an auto-fit grid (min 220px), the build pipeline in four numbered cards, all on a 16px gap. The close is centred on Soft at 1.5x the section beat.
 
-Under 900px the sky becomes a fixed backdrop behind the story. Text sits in the lower part of each viewport (hero from 43svh, chapters ending above 14svh) on a soft vertical scrim of Deep Space at 82 to 88%, the neighbourhood moves up to 27svh, the caption moves to the top, and bands collapse to one column with the pipeline turned vertical.
+Under 900px the nav drops to 64px with only the GitHub link, the map becomes a fixed backdrop behind the story, text sits low in each viewport on a white scrim (94 to 96%), the buttons go full width, the neighbourhood moves up to 29svh, captions move to the top-left, and every grid becomes one column.
 
 ## Elevation & Depth
 
-The page is flat. Depth comes from light, not from lifted surfaces: the galaxy's points are summed additively, tone-mapped so dense regions glow, then a quarter-size blurred copy is added on top as a halo. Zooming into the neighbourhood scales the field 2.6x, drops it to 22% opacity and blurs it 1.5px, pushing it back behind the foreground graph.
+Mostly flat. Cards are separated by a 1px hairline, not lifted. One shadow tier exists and is used only for things floating over the map: the caption and legend pills and the live readout.
 
 ### Shadow Vocabulary
-- **Button glow** (`box-shadow: 0 8px 28px -10px rgba(122, 162, 255, 0.7)`, hover `0 12px 34px -10px rgba(122, 162, 255, 0.8)`): a soft blue light under the primary button only.
-- **Marker knockout** (`box-shadow: 0 0 0 4px #05060a`): cuts the pipeline dots out of their hairline track.
-- **Label halo** (SVG `paint-order: stroke`, 6px Deep Space stroke): keeps neighbourhood labels legible over edges.
+- **Float** (`box-shadow: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0`): caption pills and the readout.
+- **Outline** (`box-shadow: inset 0 0 0 1px #222222`): the secondary button's border, drawn inside.
+
+The map's own depth is a faint tint: the dots blurred at quarter size and laid under the sharp dots at 28% opacity. Entering the neighbourhood, the map scales 2.6x and fades fully out.
 
 ### Named Rules
-**The Light Not Lift Rule.** Nothing casts a dark shadow. The only shadow is blue light under the one primary action.
+**The One Lift Rule.** Only elements over the map float. Anything sitting on the page is a hairline card.
 
 ## Shapes
 
-Round where it is data, square where it is structure. Points, legend swatches, key dots and pipeline markers are circles; rules and bands are straight hairlines with no radius. Interactive surfaces take gently rounded corners: the button at 10px, the skip link at 8px, focus rings and ramp bars at 4px. The ego node and friends in the neighbourhood are circles whose radius encodes attention weight.
+Soft and consistent: 8px on buttons and the skip link, 14px on cards, the hero stat and the readout, full pills on nav links and map captions, circles for data dots, swatches and step numbers. Focus rings take 4px. Chart hit rows use a 6px corner and feature bars 3px.
 
 ## Components
 
 ### Buttons
-- **Shape:** gently rounded (10px).
-- **Primary:** Signal Blue fill, Deep Space text, Inter 600 at 16px, padding 13px 20px, inline GitHub mark at 1.05em. The big variant (18px, 16px 26px) closes the page.
-- **Hover / Focus:** lightens to Signal Blue, Lit, rises 1px and the glow widens, over 0.25s on the house ease. Active returns to rest. Focus is a 2px Signal Blue outline at 3px offset.
-- **Text link:** Cool Ink, weight 500, a 1px underline in Signal Blue at 60% with 0.25em offset; hover brings the underline to full blue. Used for the secondary action and for in-story controls such as "Reset the neighbourhood".
+- **Shape:** 8px corners, minimum height 48px, padding 14px 24px, Inter 500 at 16px.
+- **Primary:** Signal Coral with white text; pressed turns to Signal Coral, Pressed. No hover change.
+- **Secondary:** white with an inset 1px Ink outline and Ink text; hover Soft, pressed Strong. Used for "Read the results".
+- **Focus:** 2px Ink outline at 2px offset on every interactive element.
+- **Text link:** Ink, weight 500, plain underline at 0.2em offset ("Reset the neighbourhood", table toggle).
 
 ### Navigation
-- **Style:** fixed top bar on a fade from Deep Space at 92% to clear, so the sky shows through. Wordmark (Archivo 700, 17px) with a five-dot mark in community hues joined by blue strokes.
-- **Links:** Inter 15px in Muted Ink, Cool Ink on hover; the GitHub link stays Cool Ink with its mark. Under 900px only the GitHub link remains.
+- **Style:** fixed white bar, 80px (64px narrow), hairline bottom. Wordmark Inter 700 at 18px beside a five-dot mark in Ink and four category hues.
+- **Links:** Inter 600 at 16px in Muted, pill-shaped (10px 14px); hover fills Soft and turns Ink. The GitHub link stays Ink with its mark.
 
-### Sky (signature component)
-A sticky figure holding the galaxy canvas and the neighbourhood SVG. Its state is set by the chapter in view: community colour, retweet rate, the largest community isolated (others at alpha 14 of 255), model prediction, then the neighbourhood. Each change is one eased tween (900ms, or 1300ms when the camera zooms, ease-out quartic, zoom interpolated in log space). A mono caption along the bottom names the population and the current colouring, with a legend of community swatches or the magma ramp.
+### Cards / Containers
+- **Corner Style:** 14px.
+- **Background:** Canvas.
+- **Shadow Strategy:** none; see Elevation.
+- **Border:** 1px Hairline.
+- **Internal Padding:** 24px (20px 24px for the hero stat).
+- **Uses:** chart panels, result gaps, limits, pipeline steps (each with a 32px Strong disc holding its number), the hero stat.
+
+### Map (signature component)
+The sticky map holds the dot canvas and the neighbourhood SVG. The chapter in view sets its state: community, retweet rate, largest community isolated (others in Mist), model prediction, then the neighbourhood. Each change is one tween, 900ms, or 1300ms when the camera zooms, ease-out quartic, zoom interpolated in log space. Captions float as white pills with the Float shadow along the bottom (top under 900px): the population and current colouring, and a legend of swatches or the blue ramp.
 
 ### Neighbourhood graph
-A 600x600 SVG of a synthetic ego network: the ego in Cool Ink, friends in Friend Slate or Retweet Amber, friends-of-friends in Distant Slate. Ego edges are Signal Blue with width by attention; other edges are hairlines at 22%. Friends are focusable buttons with a large transparent hit ring that shows a faint ring on hover and a blue ring on focus.
+Ego node in Ink, retweeted friends in Signal Coral, other friends in Friend Grey, friends-of-friends in Distant Grey. Ego edges are Ink with width by attention; other edges black at 10%. Labels are Inter 600 with a white paint-order halo. Friends are focusable with a large hit ring: Border, Strong on hover, Ink on focus.
 
 ### Readout
-A hairline-topped block under the interactive chapter: the probability in the Numeral style, a Muted label beneath, and a mono delta in Above Blue or Below Red. Announced politely to assistive technology.
+A floating white panel (14px, Float shadow): the probability in the Stat style, a Body Small label, and a delta in Rise Blue or Fall Brick, announced politely.
 
 ### Charts
-Dot plot and diverging bars drawn in SVG on the page ground. Labels in Inter 15px Muted (the best row in Cool Ink 600), values and axes in mono, axes as hairlines, chance as a dashed rule at 45% alpha. Seed runs are Signal Blue dots at 55%, means are 2.5px Cool Ink ticks. Every chart carries a key and a "Show the numbers as a table" disclosure with a hairline-ruled tabular table.
-
-### Band and limit list
-Bands sit on Deep Space with a hairline top. Limits are a definition list: each item is a hairline rule, an Archivo 700 term, then Muted body.
+Inside cards. Labels Inter 15px in Body (best row Ink 600), values Inter 600, axes 12px Muted on Hairline, Soft tracks, chance as a dashed Border, Strong rule. Seed runs are cat-blue dots at 60%, means 2.5px Ink ticks. Each chart has a key and a "Show the numbers as a table" disclosure.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** paint every surface, including canvas fills, Deep Space (#05060a) exactly.
-- **Do** reserve Signal Blue (#7aa2ff) for actions, link underlines, focus and model attention.
-- **Do** set measurements in JetBrains Mono with tabular figures, and headline numbers in Archivo 800.
-- **Do** draw data points additively so overlaps add up to light, and keep their hues from `web/src/colors.ts`.
-- **Do** separate sections with a single hairline (rgba(163, 168, 195, 0.16)), not with tone or boxes.
-- **Do** move the sky with one eased tween per state change, and swap instantly under reduced motion.
-- **Do** give every chart a text key and a table view of its numbers.
+- **Do** fill the map canvas with exactly #ffffff so it has no edge against the page.
+- **Do** draw data in the Category Eight or the Single Blue Ramp from `web/site/palette.ts`, in their fixed order.
+- **Do** hold cards to 14px corners, 1px #dddddd borders and 24px padding.
+- **Do** space bands on the 64px beat with a hairline on top.
+- **Do** use the Float shadow only on pills and panels over the map.
+- **Do** swap map states instantly under reduced motion.
+- **Do** give every chart a text key and a table view.
 
 ### Don't:
-- **Don't** introduce a second interface accent or use community hues for chrome, headings or buttons.
-- **Don't** put landing-page content in cards; the sky and the bands are its only containers. (The app's floating controls use translucent blurred panels, rgba(14, 16, 28, 0.78) at 14px radius; that is the app's tool chrome, not a page pattern.)
-- **Don't** cast dark drop shadows; the only shadow is the blue glow under the primary button.
-- **Don't** animate anything beyond the chapter tweens and the slow drift.
-- **Don't** set Inter as the display face or set Archivo with positive tracking.
+- **Don't** use Signal Coral (#ff385c) for links, headings, borders, chart series or backgrounds.
+- **Don't** add a second type family or a weight above 700.
+- **Don't** set any number other than the hero result and the live prediction at 64px.
+- **Don't** put a shadow on a card that sits on the page.
+- **Don't** add ambient motion; the map moves only when a chapter changes.

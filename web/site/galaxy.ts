@@ -1,7 +1,7 @@
-// The pinned sky: dots scattered inside the published density cells of the GNN layout.
+// The pinned map: dots scattered inside the published density cells of the GNN layout.
 // Cell totals are real; where a dot sits inside its cell is random (no dot is a person).
 
-import { COMMUNITY_PALETTE, OTHER, ramp } from '../src/colors'
+import { COMMUNITY, DIM, OTHER, seq } from './palette'
 
 export type GalaxyData = {
   grid: number
@@ -88,19 +88,18 @@ export class Sky {
     this.box = { x0: q(xs, 0.005), x1: q(xs, 0.995), y0: q(ys, 0.005), y1: q(ys, 0.995) }
     this.x = Float32Array.from(xs)
     this.y = Float32Array.from(ys)
-    const nComm = data.comm[0].length - 1 // last slot is "other"
+    const nComm = Math.min(COMMUNITY.length, data.comm[0].length - 1) // last slot is "other"
     const make = (f: (i: number) => [number, number, number]) => {
       const a = new Float32Array(this.count * 3)
       for (let i = 0; i < this.count; i++) a.set(f(i), i * 3)
       return a
     }
-    // "isolate": the largest community alone, everyone else dimmed to faint grey.
-    const dim: [number, number, number] = [OTHER[0] * 0.22, OTHER[1] * 0.22, OTHER[2] * 0.22]
+    // "isolate": the largest community alone, everyone else dimmed to pale grey.
     this.targets = {
-      community: make((i) => (ci[i] < nComm ? COMMUNITY_PALETTE[ci[i]] : OTHER)),
-      retweet: make((i) => ramp(rt[i])),
-      isolate: make((i) => (ci[i] === 0 ? COMMUNITY_PALETTE[0] : dim)),
-      pred: make((i) => ramp((pr[i] - this.predLo) / (this.predHi - this.predLo))),
+      community: make((i) => (ci[i] < nComm ? COMMUNITY[ci[i]] : OTHER)),
+      retweet: make((i) => seq(rt[i])),
+      isolate: make((i) => (ci[i] === 0 ? COMMUNITY[0] : DIM)),
+      pred: make((i) => seq((pr[i] - this.predLo) / (this.predHi - this.predLo))),
     }
     // Camera: the whole map, or framed on the isolated community (its 2nd-98th percentile).
     const whole: View = { cx: (this.box.x0 + this.box.x1) / 2, cy: (this.box.y0 + this.box.y1) / 2, k: 1 }
@@ -165,7 +164,9 @@ export class Sky {
   draw() {
     const { width: W, height: H } = this.canvas
     const img = this.ctx.createImageData(W, H)
+    // Per pixel: summed colour and how many dots landed there.
     const acc = new Float32Array(W * H * 3)
+    const hits = new Float32Array(W * H)
     const fw = (this.frame.right - this.frame.left) * W
     const fh = (this.frame.bottom - this.frame.top) * H
     const bw = this.box.x1 - this.box.x0, bh = this.box.y1 - this.box.y0
@@ -174,26 +175,27 @@ export class Sky {
     const fcx = this.frame.left * W + fw / 2
     const fcy = this.frame.top * H + fh / 2
     const s = side * this.view.k
-    const a = 0.55
     for (let i = 0; i < this.count; i++) {
       const px = (fcx + (this.x[i] - this.view.cx) * s) | 0
       const py = (fcy + (this.y[i] - this.view.cy) * s) | 0
       if (px < 0 || py < 0 || px >= W - 1 || py >= H - 1) continue
-      const r = this.cur[i * 3] * a, g = this.cur[i * 3 + 1] * a, b = this.cur[i * 3 + 2] * a
-      // 2x2 splat: a dot stays visible at any pixel ratio, overlaps add up to light.
+      const r = this.cur[i * 3], g = this.cur[i * 3 + 1], b = this.cur[i * 3 + 2]
+      // 2x2 splat: a dot stays visible at any pixel ratio.
       for (const o of [0, 1, W, W + 1]) {
-        const p = (py * W + px + o) * 3
-        acc[p] += r; acc[p + 1] += g; acc[p + 2] += b
+        const p = py * W + px + o
+        acc[p * 3] += r; acc[p * 3 + 1] += g; acc[p * 3 + 2] += b
+        hits[p] += 1
       }
     }
     const d = img.data
-    for (let p = 0, q = 0; p < acc.length; p += 3, q += 4) {
-      // Soft tone map so dense cores glow instead of clipping to white. Points only, on
-      // pure black: added onto the page colour below, black adds nothing.
-      d[q] = 255 * (1 - Math.exp(-acc[p] / 255))
-      d[q + 1] = 255 * (1 - Math.exp(-acc[p + 1] / 255))
-      d[q + 2] = 255 * (1 - Math.exp(-acc[p + 2] / 255))
-      d[q + 3] = 255
+    for (let p = 0, q = 0; p < hits.length; p++, q += 4) {
+      const n = hits[p]
+      if (!n) continue
+      // Ink on paper: the dots' mean colour, more opaque where they pile up.
+      d[q] = acc[p * 3] / n
+      d[q + 1] = acc[p * 3 + 1] / n
+      d[q + 2] = acc[p * 3 + 2] / n
+      d[q + 3] = 255 * (1 - Math.exp(-n * 1.5))
     }
     this.pts.getContext('2d')!.putImageData(img, 0, 0)
     const gctx = this.glow.getContext('2d')!
@@ -201,15 +203,15 @@ export class Sky {
     gctx.drawImage(this.pts, 0, 0, this.glow.width, this.glow.height)
     const ctx = this.ctx
     ctx.save()
-    ctx.globalCompositeOperation = 'source-over'
-    ctx.fillStyle = '#05060a' // the page's own ground, exactly
+    ctx.fillStyle = '#ffffff' // the page's own canvas, exactly
     ctx.fillRect(0, 0, W, H)
-    ctx.globalCompositeOperation = 'lighter'
-    ctx.drawImage(this.pts, 0, 0)
-    // Halo: the points blurred at quarter size and added on top.
-    ctx.globalAlpha = 0.55
-    ctx.filter = `blur(${Math.round(Math.min(W, H) / 160)}px)`
+    // A soft tint under the dots: the points blurred at quarter size.
+    ctx.globalAlpha = 0.28
+    ctx.filter = `blur(${Math.round(Math.min(W, H) / 120)}px)`
     ctx.drawImage(this.glow, 0, 0, W, H)
+    ctx.globalAlpha = 1
+    ctx.filter = 'none'
+    ctx.drawImage(this.pts, 0, 0)
     ctx.restore()
   }
 }

@@ -1,3 +1,4 @@
+import { ABOVE, BELOW } from './palette'
 // The two results charts, drawn as SVG from results.json.
 
 import { FEATURE_LABELS } from '../src/featureLabels'
@@ -127,7 +128,7 @@ export function featureBars(host: HTMLElement, r: Results, narrow: boolean) {
     const up = f.auc >= 0.5
     const x0 = Math.min(sx(f.auc), mid), w = Math.max(1, Math.abs(sx(f.auc) - mid))
     const h = narrow ? 12 : 16
-    g.append(el('rect', { x: x0, y: cy - h / 2, width: w, height: h, rx: 3, fill: up ? '#338ced' : '#eb6263' }))
+    g.append(el('rect', { x: x0, y: cy - h / 2, width: w, height: h, rx: 3, fill: up ? ABOVE : BELOW }))
     g.append(el('text', { x: up ? sx(f.auc) + 8 : sx(f.auc) - 8, y: cy + 4.5, 'text-anchor': up ? 'start' : 'end', class: 'fb-value' }, f.auc.toFixed(2)))
     svg.append(g)
   })

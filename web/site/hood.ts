@@ -128,10 +128,10 @@ export class Hood {
     this.nodes.forEach((n, i) => {
       const c = this.circles[i]
       if (i === 0) {
-        c.style.fill = '#eceef8'
+        c.style.fill = '#222222'
         return
       }
-      c.style.fill = this.active[i] ? '#ffc43d' : n.friend ? '#4a5070' : '#2c3148'
+      c.style.fill = this.active[i] ? '#ff385c' : n.friend ? '#9a9a9a' : '#d0d0d0'
       const who = n.friend ? `Friend ${i}` : `Friend of a friend ${i - FRIENDS}`
       this.groups[i].setAttribute('aria-pressed', String(this.active[i]))
       this.groups[i].setAttribute('aria-label', `${who}, ${this.active[i] ? 'retweeted' : 'did not retweet'}`)
